@@ -1,36 +1,48 @@
-import { Box, Text } from "@chakra-ui/react";
+import { Flex, Icon, Text } from "@chakra-ui/react";
+import { IconType } from "react-icons";
 
 type DrawerActionItemProps = {
   label: string;
   onClick: () => void;
-  icon?: React.ReactNode;
-  color?: string;
-  hoverBg?: string;
+  icon?: IconType;
+  isActive?: boolean;
+  tone?: "default" | "danger";
 };
 
 export default function DrawerActionItem({
   label,
   onClick,
   icon,
-  color = "black",
-  hoverBg = "gray.100",
+  isActive = false,
+  tone = "default",
 }: DrawerActionItemProps) {
+  const isDanger = tone === "danger";
+
   return (
-    <Box
+    <Flex
       as="button"
-      textAlign="left"
       onClick={onClick}
-      py={2}
-      px={4}
-      borderRadius="md"
-      _hover={{ bg: hoverBg }}
-      {...(icon && { display: "flex", alignItems: "center", gap: 3 })}
-      color={color}
+      align="center"
+      gap={3}
+      w="full"
+      px={3}
+      py={2.5}
+      borderRadius="lg"
+      textAlign="left"
+      bg={isActive ? "brand.50" : "transparent"}
+      color={isDanger ? "red.500" : isActive ? "gray.900" : "gray.700"}
+      fontWeight={isActive ? "semibold" : "medium"}
+      transition="background-color 0.15s"
+      _hover={{ bg: isDanger ? "red.50" : isActive ? "brand.50" : "gray.50" }}
     >
-      {icon}
-      <Text fontSize="md" color={color}>
-        {label}
-      </Text>
-    </Box>
+      {icon && (
+        <Icon
+          as={icon}
+          boxSize={4}
+          color={isDanger ? "red.500" : isActive ? "brand.600" : "gray.500"}
+        />
+      )}
+      <Text fontSize="md">{label}</Text>
+    </Flex>
   );
 }

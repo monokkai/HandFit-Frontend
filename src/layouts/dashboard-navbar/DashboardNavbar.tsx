@@ -1,23 +1,17 @@
 "use client";
 
-import {
-  Box,
-  Container,
-  HStack,
-  Text,
-  useBreakpointValue,
-} from "@chakra-ui/react";
-import { motion } from "framer-motion";
+import { Box, Container, Flex, HStack, Text } from "@chakra-ui/react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useAuth } from "@/features/auth/context/AuthProvider";
 import useUserProfile from "@/features/profile/hooks/useUserProfile";
+import { dashboardNavItems, isNavItemActive } from "./dashboardNavItems";
+import NavTab from "./NavTab";
 import DashboardMobileMenu from "./DashboardMobileMenu";
 import DashboardDesktopMenu from "./DashboardDesktopMenu";
 
-const MotionBox = motion(Box);
-
 const DashboardNavbar: React.FC = () => {
-  const isMobile = useBreakpointValue({ base: true, md: false });
+  const pathname = usePathname();
   const { user, logout } = useAuth();
   const { data: profile } = useUserProfile(user?.id);
 
@@ -26,42 +20,67 @@ const DashboardNavbar: React.FC = () => {
   return (
     <Box
       as="nav"
-      bg="white"
-      boxShadow="sm"
       position="fixed"
       top={0}
       left={0}
       right={0}
       zIndex={1000}
+      bg="rgba(255, 255, 255, 0.85)"
+      backdropFilter="saturate(180%) blur(12px)"
+      borderBottom="1px solid"
+      borderColor="gray.100"
     >
-      <Container maxW="container.xl">
-        <MotionBox
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.2 }}
-        >
-          <HStack h="64px" justify="space-between" align="center">
+      <Container maxW="6xl" px={{ base: 4, md: 6 }}>
+        <Flex h="64px" align="center" justify="space-between" gap={6}>
+          <HStack spacing={8} h="full">
             <Link href="/trainings">
-              <Text fontSize="2xl" fontWeight="bold" color="black">
-                HandFit
-              </Text>
+              <HStack spacing={2}>
+                <Box boxSize="10px" borderRadius="full" bg="brand.400" />
+                <Text
+                  fontSize="xl"
+                  fontWeight="bold"
+                  color="gray.900"
+                  letterSpacing="-0.02em"
+                >
+                  HandFit
+                </Text>
+              </HStack>
             </Link>
 
-            {isMobile ? (
-              <DashboardMobileMenu
-                isLoggedIn={!!user}
-                currentStreak={currentStreak}
-                onLogout={logout}
-              />
-            ) : (
-              <DashboardDesktopMenu
-                username={user?.username}
-                currentStreak={currentStreak}
-                onLogout={logout}
-              />
-            )}
+            <HStack
+              as="ul"
+              listStyleType="none"
+              spacing={1}
+              h="full"
+              display={{ base: "none", md: "flex" }}
+            >
+              {dashboardNavItems.map((item) => (
+                <Box as="li" key={item.path} h="full">
+                  <NavTab
+                    item={item}
+                    isActive={isNavItemActive(pathname, item.path)}
+                  />
+                </Box>
+              ))}
+            </HStack>
           </HStack>
-        </MotionBox>
+
+          <Box display={{ base: "none", md: "block" }}>
+            <DashboardDesktopMenu
+              username={user?.username}
+              currentStreak={currentStreak}
+              onLogout={logout}
+            />
+          </Box>
+
+          <Box display={{ base: "block", md: "none" }}>
+            <DashboardMobileMenu
+              username={user?.username}
+              currentStreak={currentStreak}
+              onLogout={logout}
+            />
+          </Box>
+        </Flex>
       </Container>
     </Box>
   );

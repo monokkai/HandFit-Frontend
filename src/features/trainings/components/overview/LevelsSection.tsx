@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  Badge,
-  Box,
-  Heading,
-  HStack,
-  SimpleGrid,
-  VStack,
-} from "@chakra-ui/react";
+import { Box, Flex, Heading, HStack, SimpleGrid, Text } from "@chakra-ui/react";
 import { FaRedo, FaSignInAlt } from "react-icons/fa";
 import { useRouter } from "next/navigation";
 import LoadingState from "@/shared/components/feedback/LoadingState";
@@ -62,24 +55,58 @@ const LevelsSection: React.FC = () => {
   }
 
   return (
-    <Box mb={16}>
-      <VStack spacing={6} align="stretch" mb={8}>
-        <Heading size="lg">Training Levels</Heading>
-        <HStack spacing={4}>
-          <Badge colorScheme="blue" fontSize="lg">
+    <Box>
+      <Flex
+        direction={{ base: "column", sm: "row" }}
+        justify="space-between"
+        align={{ base: "flex-start", sm: "center" }}
+        gap={3}
+        mb={5}
+      >
+        <Heading
+          as="h2"
+          fontSize="xl"
+          fontWeight="semibold"
+          color="gray.900"
+          letterSpacing="-0.01em"
+        >
+          Training Levels
+        </Heading>
+        <HStack spacing={2}>
+          <Text
+            px={3}
+            py={1}
+            borderRadius="full"
+            bg="gray.900"
+            color="white"
+            fontSize="sm"
+            fontWeight="semibold"
+          >
             Level {currentLevel}
-          </Badge>
-          <Badge colorScheme="green" fontSize="lg">
+          </Text>
+          <Text
+            px={3}
+            py={1}
+            borderRadius="full"
+            bg="brand.300"
+            color="black"
+            fontSize="sm"
+            fontWeight="semibold"
+          >
             {userXp} XP
-          </Badge>
+          </Text>
         </HStack>
-      </VStack>
+      </Flex>
 
-      <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={6}>
-        {levels.map((level) => (
+      <SimpleGrid
+        columns={{ base: 1, sm: 2, lg: 3 }}
+        spacing={{ base: 3, md: 5 }}
+      >
+        {levels.map((level, index) => (
           <LevelCard
             key={level.id}
             level={level}
+            index={index}
             isUnlocked={level.id <= currentLevel}
             onSelect={(levelId) => router.push(`/trainings/${levelId}`)}
           />

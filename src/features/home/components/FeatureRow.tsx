@@ -1,76 +1,156 @@
-import { Button, Flex, Text, Box, Image, Heading } from "@chakra-ui/react";
+"use client";
+
+import {
+  Box,
+  Button,
+  Flex,
+  Heading,
+  HStack,
+  Image,
+  Text,
+} from "@chakra-ui/react";
+import { ArrowForwardIcon } from "@chakra-ui/icons";
+import { motion } from "framer-motion";
 import Link from "next/link";
 import { Feature } from "../data/features";
 
-export default function FeatureRow({ feature }: { feature: Feature }) {
+const MotionFlex = motion(Flex);
+
+type FeatureRowProps = {
+  feature: Feature;
+  index: number;
+};
+
+const themes = {
+  dark: {
+    cardBg: "gray.900",
+    cardBorder: "gray.900",
+    title: "white",
+    text: "gray.400",
+    eyebrowBg: "whiteAlpha.100",
+    eyebrowColor: "brand.300",
+    numberColor: "whiteAlpha.500",
+    buttonBg: "brand.300",
+    buttonColor: "black",
+    buttonHover: "brand.400",
+  },
+  light: {
+    cardBg: "gray.50",
+    cardBorder: "gray.100",
+    title: "gray.900",
+    text: "gray.500",
+    eyebrowBg: "brand.50",
+    eyebrowColor: "brand.700",
+    numberColor: "gray.400",
+    buttonBg: "gray.900",
+    buttonColor: "white",
+    buttonHover: "gray.700",
+  },
+};
+
+export default function FeatureRow({ feature, index }: FeatureRowProps) {
+  const theme = index % 2 === 0 ? themes.dark : themes.light;
+  const number = String(index + 1).padStart(2, "0");
+
   return (
-    <Flex
+    <MotionFlex
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.35, ease: "easeOut" }}
       direction={{
         base: "column",
         md: feature.reverse ? "row-reverse" : "row",
       }}
       align="center"
-      justify="space-between"
-      gap={{ base: 10, md: 20 }}
-      maxW="7xl"
+      gap={{ base: 8, md: 12, lg: 16 }}
+      w="full"
+      maxW="6xl"
       mx="auto"
-      mb={{ base: 16, md: 28 }}
+      minH={{ md: "440px" }}
+      p={{ base: 5, md: 8, lg: 10 }}
+      bg={theme.cardBg}
+      border="1px solid"
+      borderColor={theme.cardBorder}
+      borderRadius="3xl"
+      overflow="hidden"
     >
       <Flex
-        flex="1"
+        flex="1 1 0"
         w="full"
-        maxW={{ base: "100%", md: "600px" }}
+        minW={0}
+        h={{ base: "240px", md: "360px" }}
         justify="center"
         align="center"
-        bg="gray.50"
-        rounded="3xl"
-        p={{ base: 6, md: 10 }}
       >
         <Image
           src={feature.image}
           alt={feature.alt}
-          w={feature.imageWidth}
-          h="auto"
+          maxW="100%"
+          maxH="100%"
+          objectFit="contain"
           display="block"
+          filter="drop-shadow(0 20px 30px rgba(0, 0, 0, 0.25))"
         />
       </Flex>
 
-      <Box flex="1" maxW={{ base: "100%", md: "480px" }}>
-        <Text
-          fontSize="sm"
-          fontWeight="bold"
-          letterSpacing="wider"
-          color="brand.600"
-          mb={3}
-        >
-          {feature.eyebrow}
-        </Text>
+      <Box flex="1 1 0" w="full" minW={0}>
+        <HStack spacing={3} mb={5}>
+          <Text
+            fontSize="sm"
+            fontWeight="bold"
+            color={theme.numberColor}
+            fontFamily="mono"
+          >
+            {number}
+          </Text>
+          <Text
+            px={3}
+            py={1}
+            borderRadius="full"
+            bg={theme.eyebrowBg}
+            color={theme.eyebrowColor}
+            fontSize="xs"
+            fontWeight="bold"
+            letterSpacing="wider"
+          >
+            {feature.eyebrow}
+          </Text>
+        </HStack>
         <Heading
-          as="h2"
+          as="h3"
           fontSize={{ base: "2xl", md: "4xl" }}
           lineHeight="1.15"
+          letterSpacing="-0.02em"
           mb={5}
-          color="gray.800"
+          color={theme.title}
           fontWeight="extrabold"
         >
           {feature.title}
         </Heading>
-        <Text fontSize="lg" mb={8} lineHeight="tall" color="gray.500">
+        <Text
+          fontSize={{ base: "md", md: "lg" }}
+          mb={8}
+          lineHeight="tall"
+          color={theme.text}
+        >
           {feature.text}
         </Text>
         <Button
           as={Link}
           href={feature.href}
           size="lg"
-          bg="brand.300"
-          color="black"
-          borderRadius={30}
-          px={8}
-          _hover={{ bg: "brand.400" }}
+          bg={theme.buttonBg}
+          color={theme.buttonColor}
+          borderRadius="full"
+          px={7}
+          rightIcon={<ArrowForwardIcon />}
+          _hover={{ bg: theme.buttonHover, transform: "translateX(2px)" }}
+          transition="background-color 0.15s, transform 0.15s"
         >
           {feature.button}
         </Button>
       </Box>
-    </Flex>
+    </MotionFlex>
   );
 }

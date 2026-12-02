@@ -3,7 +3,7 @@
 import { Button, Flex } from "@chakra-ui/react";
 import Link from "next/link";
 import { NavbarItem } from "./navItems";
-import { getNavButtonStyles } from "./navStyles";
+import { getNavLinkStyles } from "./navStyles";
 import { handleFaqLinkClick } from "./scrollToFaq";
 import UserMenu from "./UserMenu";
 
@@ -21,7 +21,7 @@ export default function DesktopNav({
   onLogout,
 }: DesktopNavProps) {
   return (
-    <Flex display={{ base: "none", md: "flex" }} alignItems="center" gap={4}>
+    <Flex display={{ base: "none", md: "flex" }} alignItems="center" gap={1}>
       {items.map(({ href, label }) => (
         <Link
           key={href}
@@ -32,7 +32,7 @@ export default function DesktopNav({
             href.startsWith("/") && !href.includes("#") ? undefined : false
           }
         >
-          <Button {...getNavButtonStyles(pathname === href)}>{label}</Button>
+          <Button {...getNavLinkStyles(pathname === href)}>{label}</Button>
         </Link>
       ))}
 

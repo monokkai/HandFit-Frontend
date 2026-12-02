@@ -1,5 +1,5 @@
 export const handleFaqLinkClick = (
-  e: React.MouseEvent<HTMLAnchorElement>,
+  e: React.MouseEvent<HTMLElement>,
   href: string,
 ) => {
   if (href.includes("#faq-section")) {

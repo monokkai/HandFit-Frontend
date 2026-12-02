@@ -1,108 +1,110 @@
-# Frontend Architecture (Apple Fitness + Duolingo Style UI)
+# HandFit — Frontend
 
-## 🖥️ Overview
+HandFit is a fitness web app that turns training into a level-based journey: users sign up, set their goals, and work through workout levels while their XP, streaks and weekly progress are tracked.
 
-This is the frontend plan for a **Fitness Microservices Application**, inspired by:
+This repository is the **frontend** of the HandFit microservices project. It talks to the backend services (auth, users, training, media) through the API gateway.
 
-- 🎯 **Apple Fitness**: For modern visuals, smooth transitions, daily goals, health overview.
-- 🧠 **Duolingo**: For "roadmap"-style level progression with animated steps, medals, and visual gamification.
+![HandFit home page](docs/screenshots/home.jpg)
 
-The frontend is built using:
+## Screenshots
 
-- **Next.js** — SSR/SSG-ready React framework
-- **Tailwind CSS** — utility-first CSS framework
-- **Framer Motion** — for smooth animations and transitions
-- **next-auth** — for authentication integration
+### Home
 
-## 🌐 Pages and Routes
+The landing page: a full-screen video hero, the feature showcase and the FAQ.
 
-### Public Routes
+![Home page features section](docs/screenshots/home-features.png)
 
-- `/` — Landing page (for unauthenticated users only)
-- `/auth` — Login screen using NextAuth
-- `/signup` - Sign Up screen using NextAuth
+### About Us
 
-### Protected Routes
+![About Us page](docs/screenshots/about-us.png)
 
-Accessible only after authentication (JWT Bearer Token required):
+### Trainings
 
-- `/trainings` — Roadmap of fitness paths (Mass Gain, Weight Loss, Cardio, etc.)
-- `/profile` — View/edit user profile (weight, height, goals, etc.)
-- `/rewards` — View earned rewards and achievements
+The signed-in dashboard: total XP, completed workouts, current level, and the grid of training levels (locked levels unlock as the user progresses).
 
-> !! Unauthenticated users trying to access protected routes will be redirected to `/`.
+![Trainings dashboard](docs/screenshots/trainings.png)
 
-## 🧭 Training Journey UI ("Road" like Duolingo)
+### Profile & settings
 
-- Vertical scroll or grid of levels `1 ➡️ 2 ➡️ 3 ➡️ ...`
-- Each level:
+The profile header with goal and join date, key stats, progress rings for the daily, weekly and monthly goals, and the user's training settings. From here users can edit their account or delete it.
 
-  - ⏱ Estimated time
-  - 🏋️‍♂️ Exercise image or 3D model (rendered via Three.js)
-  - 📃 Text description
-  - 🎮 START / STOP button
-  - ✅ Progress is tracked and stored
+![Profile page](docs/screenshots/profile.png)
 
-## 👤 User Profile
+## Features
 
-- Can view and update:
+- **Authentication**: sign up and log in against the auth service. Protected pages (`/trainings`, `/profile`) redirect guests to `/auth`.
+- **Onboarding**: after sign-up, users fill in age, weight, height, sex, training goal and workouts per week.
+- **Training levels**: levels are generated from the available workouts (3 exercises per level), each with a difficulty and an XP reward.
+- **Workout player** (`/trainings/[id]`): video per exercise, a 60-second timer, start / pause / stop controls and level completion with XP.
+- **Profile dashboard**: stats, progress toward goals, training settings, editing the profile and avatar, and deleting the account.
+- **Responsive UI**: desktop navigation tabs and a mobile drawer, with subtle motion that respects the user's "reduce motion" setting.
 
-  - Weight, Height
-  - Fitness Goal (Mass Gain, Weight Loss, Cardio, etc.)
-  - Avatar or profile photo
+## Tech stack
 
-- Rewards section:
+| Area      | Tools                                                  |
+| --------- | ------------------------------------------------------ |
+| Framework | Next.js 14 (App Router), React 18, TypeScript          |
+| UI        | Chakra UI v2, Tailwind CSS, Framer Motion, React Icons |
+| Data      | TanStack Query, Axios, Zustand                         |
 
-  - 3D medals/trophies (e.g., `first.stl`) rendered with **Three.js**
-  - List of earned rewards
+## Project structure
 
-## 🧩 Authentication
+The code is organized by **feature**: routes in `src/app` stay thin, and each feature owns its components, hooks, API calls and types.
 
-- **NextAuth.js** for authentication UI
-- On success, a request is sent to the **Auth Service** (ASP.NET) to generate and return a **JWT Bearer Token**
-- Token is stored on client (e.g., in cookies or localStorage)
-- Token is included in all secure API requests
+```
+src/
+├─ app/          Next.js routes only; each page.tsx renders one feature page
+├─ features/
+│  ├─ home/      landing page sections and their data
+│  ├─ about/     About Us page
+│  ├─ pricing/   pricing plans
+│  ├─ auth/      AuthProvider, login and signup forms, auth hooks
+│  ├─ profile/   profile dashboard, onboarding, edit and delete account
+│  └─ trainings/ levels overview and the workout player
+├─ layouts/      app shell, public navbar, dashboard navbar, footer
+├─ providers/    React Query, Chakra, motion and auth providers
+└─ shared/       shared UI pieces, HTTP client, config, theme, helpers
+```
 
-> 🔒 The Bearer Token is issued in the **Auth Service**, written in **C# ASP.NET**.
+## Getting started
 
-## 🧠 Design Notes
+Requirements: Node.js 18+ and Yarn. The backend services need to be running (see the links below): the API gateway on `http://localhost:5001` and the nginx media service on `http://localhost:80`.
 
-- Animations (Framer Motion): Level completion, new reward animations, smooth page transitions
-- Color Palette: Clean whites, vibrant gradients (like Apple Fitness/Watch)
-- Typography: Large readable titles, clear headers for exercises
-- Icons: Use [Lucide](https://lucide.dev) or similar open-source pack
+```bash
+yarn install
+yarn dev
+```
 
-## 🐳 Microservice Communication
+Then open [http://localhost:3000](http://localhost:3000).
 
-Frontend communicates with backend via RESTful API or optionally gRPC (if added later). Docker containers expose APIs, consumed via `/api` route in Next.js.
+| Script       | What it does                 |
+| ------------ | ---------------------------- |
+| `yarn dev`   | Start the development server |
+| `yarn build` | Build for production         |
+| `yarn start` | Run the production build     |
+| `yarn lint`  | Run ESLint                   |
 
-## 🔐 Auth Flow
+**Configuration**
 
-1. User signs up via NextAuth
-2. Frontend sends auth request to ASP.NET `auth-service`
-3. On success, **auth-service** issues JWT (Bearer Token)
-4. Token stored client-side and added to `Authorization: Bearer <token>` for secure API calls
-5. Unauthorized access to protected pages (`/trainings`, `/rewards`, etc.) redirects to `/`
+- **API address:** set in `src/shared/config/api.config.ts` (`http://localhost:5001` by default).
+- **Media server:** the workout videos' base URL can be overridden with the `NEXT_PUBLIC_NGINX_URL` environment variable.
 
-## 🧪 Future Features (Planned)
+## How it connects to the backend
 
-- Invite friends and track progress competitively
-- Leaderboards with daily/weekly rewards
-- Notification system for missed days or milestones
-- Offline mode with synced progress
+1. The user signs up or logs in. The auth service returns a JWT.
+2. The token is stored on the client and sent as `Authorization: Bearer <token>` with API requests.
+3. Profile and training data come from the training service through the API gateway.
+4. Images and workout videos are served by the nginx media service.
 
----
+## Related repositories
 
-- `nginx-service` --> https://github.com/monokkai/Fitness-Site-Nginx-Service
-- `auth-service` --> https://github.com/monokkai/Fitness-Site-Auth-Service
-- `training-service` --> https://github.com/monokkai/Fitness-Site-Training-Service
-- `frontend` --> https://github.com/monokkai/Fitness-Site-Front 📍 U're here
+- `nginx-service`: https://github.com/monokkai/Fitness-Site-Nginx-Service
+- `auth-service`: https://github.com/monokkai/Fitness-Site-Auth-Service
+- `training-service`: https://github.com/monokkai/Fitness-Site-Training-Service
+- `users-service`: https://github.com/monokkai/Fitness-Site-Users-Service
+- `frontend`: https://github.com/monokkai/Fitness-Site-Front 📍 you are here
 
----
+## Useful commands
 
----
-
-- `docker exec -it auth-db mysql -u root -phandfit_root` - run docker to see changes or databases in MySQL
-- `docker exec auth-db mysql -uhandfit_user -phandfit_pass -e "USE handfit_db; SELECT UserId, Username, Email, CreatedAt, LastLoginAt, IsActive FROM Users;"` - check users in database
-
----
+- `docker exec -it auth-db mysql -u root -phandfit_root`: open the MySQL shell of the auth database
+- `docker exec auth-db mysql -uhandfit_user -phandfit_pass -e "USE handfit_db; SELECT UserId, Username, Email, CreatedAt, LastLoginAt, IsActive FROM Users;"`: list the users in the database

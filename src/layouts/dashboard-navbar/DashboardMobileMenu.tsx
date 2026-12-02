@@ -22,7 +22,7 @@ import { FaSignOutAlt } from "react-icons/fa";
 import { usePathname, useRouter } from "next/navigation";
 import { getDicebearAvatarUrl } from "@/shared/lib/avatar";
 import { dashboardNavItems, isNavItemActive } from "./dashboardNavItems";
-import DrawerActionItem from "./DrawerActionItem";
+import DrawerActionItem from "../common/DrawerActionItem";
 import StreakChip from "./StreakChip";
 
 type DashboardMobileMenuProps = {

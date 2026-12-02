@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { useAuth } from "@/features/auth/context/AuthProvider";
 import { getTopMenuItems } from "./navItems";
-import { ghostHover } from "./navStyles";
+import { iconButtonHover } from "./navStyles";
 import { useNavbarScroll } from "./useNavbarScroll";
 import DesktopNav from "./DesktopNav";
 import MobileDrawer from "./MobileDrawer";
@@ -41,10 +41,6 @@ const MainNavbar: React.FC = () => {
       alignItems="center"
       color="black"
       transform="translateX(-50%)"
-      _hover={{
-        transition: "all 0.2s ease-in-out",
-        boxShadow: "0 0 20px rgba(0, 0, 0, 0.1)",
-      }}
       backdropFilter="blur(8px)"
       bg="rgba(255, 255, 255, 0.7)"
     >
@@ -54,8 +50,10 @@ const MainNavbar: React.FC = () => {
         display={{ base: "flex", md: "none" }}
         onClick={onOpen}
         variant="ghost"
-        color="black"
-        _hover={ghostHover}
+        borderRadius="full"
+        color="gray.800"
+        _hover={iconButtonHover}
+        _active={iconButtonHover}
       />
 
       <Link
@@ -75,17 +73,14 @@ const MainNavbar: React.FC = () => {
         onLogout={logout}
       />
 
-      <ScrollSignInButton
-        isVisible={isScrolled && !isLoading && !user}
-        pathname={pathname}
-      />
+      <ScrollSignInButton isVisible={isScrolled && !isLoading && !user} />
 
       <MobileDrawer
         isOpen={isOpen}
         onClose={onClose}
         items={topMenuItems}
         pathname={pathname}
-        isLoggedIn={!!user}
+        username={user?.username}
         isLoading={isLoading}
         onLogout={logout}
       />

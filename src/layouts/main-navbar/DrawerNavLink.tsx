@@ -1,11 +1,12 @@
-import { Box } from "@chakra-ui/react";
+import { Flex, Icon, Text } from "@chakra-ui/react";
 import Link from "next/link";
+import { IconType } from "react-icons";
 
 type DrawerNavLinkProps = {
   href: string;
   isActive: boolean;
-  onClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
-  icon?: React.ReactNode;
+  onClick: (e: React.MouseEvent<HTMLElement>) => void;
+  icon?: IconType;
   children: React.ReactNode;
 };
 
@@ -17,31 +18,30 @@ export default function DrawerNavLink({
   children,
 }: DrawerNavLinkProps) {
   return (
-    <Link
+    <Flex
+      as={Link}
       href={href}
       onClick={onClick}
-      style={{
-        position: "relative",
-        padding: "4px 0",
-        width: "100%",
-        color: isActive ? "black" : "#4A5568",
-        fontWeight: isActive ? "bold" : "normal",
-        ...(icon && { display: "flex", alignItems: "center", gap: "8px" }),
-      }}
+      align="center"
+      gap={3}
+      w="full"
+      px={3}
+      py={2.5}
+      borderRadius="lg"
+      bg={isActive ? "brand.50" : "transparent"}
+      color={isActive ? "gray.900" : "gray.700"}
+      fontWeight={isActive ? "semibold" : "medium"}
+      transition="background-color 0.15s"
+      _hover={{ bg: isActive ? "brand.50" : "gray.50" }}
     >
-      {icon}
-      {children}
-      {isActive && (
-        <Box
-          position="absolute"
-          bottom="-2px"
-          left="0"
-          width="4px"
-          height="4px"
-          borderRadius="full"
-          bg="black"
+      {icon && (
+        <Icon
+          as={icon}
+          boxSize={4}
+          color={isActive ? "brand.600" : "gray.500"}
         />
       )}
-    </Link>
+      <Text fontSize="md">{children}</Text>
+    </Flex>
   );
 }

@@ -6,7 +6,6 @@ export type Feature = {
   href: string;
   image: string;
   alt: string;
-  imageWidth: string;
   reverse: boolean;
 };
 
@@ -19,7 +18,6 @@ const features: Feature[] = [
     href: "/trainings",
     image: "http://localhost:80/photo/macbook.png",
     alt: "MacBook with website",
-    imageWidth: "100%",
     reverse: false,
   },
   {
@@ -30,7 +28,6 @@ const features: Feature[] = [
     href: "/pricing",
     image: "http://localhost:80/photo/iphone.png",
     alt: "Workout plans interface",
-    imageWidth: "45%",
     reverse: true,
   },
 ];

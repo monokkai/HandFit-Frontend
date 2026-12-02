@@ -1,10 +1,5 @@
-"use client";
+import PricingPage from "@/features/pricing/components/PricingPage";
 
-import React from "react";
-import Cards from "./components/Cards";
-
-const PricingPage: React.FC = () => {
-  return <Cards />;
-};
-
-export default PricingPage;
+export default function Page() {
+  return <PricingPage />;
+}

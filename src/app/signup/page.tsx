@@ -1,18 +1,10 @@
-"use client";
+import AuthPageContainer from "@/features/auth/components/AuthPageContainer";
+import SignupForm from "@/features/auth/components/SignupForm";
 
-import { Container } from "@chakra-ui/react";
-import SignupForm from "./components/SignupForm";
-
-const SignupPage = () => {
+export default function Page() {
   return (
-    <Container
-      maxW="lg"
-      py={{ base: "12", md: "24" }}
-      px={{ base: "0", sm: "8" }}
-    >
+    <AuthPageContainer>
       <SignupForm />
-    </Container>
+    </AuthPageContainer>
   );
-};
-
-export default SignupPage;
+}

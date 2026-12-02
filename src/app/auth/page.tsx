@@ -1,19 +1,10 @@
-"use client";
+import AuthPageContainer from "@/features/auth/components/AuthPageContainer";
+import LoginForm from "@/features/auth/components/LoginForm";
 
-import { Container } from "@chakra-ui/react";
-import AuthForm from "./components/AuthForm";
-
-const AuthPage: React.FC = () => {
+export default function Page() {
   return (
-    <Container
-      maxW="lg"
-      py={{ base: "12", md: "24" }}
-      px={{ base: "0", sm: "8" }}
-      color={"black"}
-    >
-      <AuthForm />
-    </Container>
+    <AuthPageContainer color="black">
+      <LoginForm />
+    </AuthPageContainer>
   );
-};
-
-export default AuthPage;
+}

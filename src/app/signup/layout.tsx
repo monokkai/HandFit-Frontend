@@ -1,15 +1,5 @@
-import { Box } from "@chakra-ui/react";
-import BackButton from "../components/ui/BackButton";
+import AuthLayout from "@/features/auth/components/AuthLayout";
 
-export default function SignupLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <Box bg={"white"} position="relative">
-      <BackButton />
-      {children}
-    </Box>
-  );
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <AuthLayout>{children}</AuthLayout>;
 }

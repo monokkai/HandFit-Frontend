@@ -62,7 +62,7 @@ export const LevelNode = ({
         whileHover={
           !isLocked
             ? {
-                scale: 1.1,
+                scale: 1.05,
                 boxShadow: isCompleted
                   ? "0 0 25px rgba(72, 187, 120, 0.5)"
                   : "0 0 25px rgba(66, 153, 225, 0.5)",
@@ -70,7 +70,7 @@ export const LevelNode = ({
             : {}
         }
         whileTap={!isLocked ? { scale: 0.95 } : {}}
-        transition={{ type: "spring", stiffness: 300 }}
+        transition={{ duration: 0.15 }}
         onClick={handleClick}
       >
         {isLocked ? (

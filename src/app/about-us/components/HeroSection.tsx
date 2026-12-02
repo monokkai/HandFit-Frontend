@@ -7,47 +7,21 @@ import {
   Flex,
   Button,
 } from "@chakra-ui/react";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import Link from "next/link";
 
 const MotionVStack = motion(VStack);
-const MotionHeading = motion(Heading);
-const MotionText = motion(Text);
-const MotionFlex = motion(Flex);
-
-const fadeInUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: "easeOut",
-    },
-  },
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-    },
-  },
-};
 
 export default function HeroSection() {
-  const heroRef = useRef(null);
-  const isHeroInView = useInView(heroRef, { once: true });
-
   return (
     <Box
-      ref={heroRef}
-      minH="100vh"
-      className="relative overflow-hidden py-20 sm:py-28 text-center items-center flex justify-center"
-      bg="white"
+      position="relative"
+      minH={{ base: "80vh", md: "90vh" }}
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
+      overflow="hidden"
+      bg="gray.900"
     >
       <Box
         as="video"
@@ -55,12 +29,13 @@ export default function HeroSection() {
         loop
         muted
         playsInline
-        className="absolute inset-0 w-full h-full object-cover z-0"
+        position="absolute"
+        inset={0}
+        w="full"
+        h="full"
+        objectFit="cover"
         onError={(e: React.SyntheticEvent<HTMLVideoElement, Event>) => {
           console.error("Error loading video:", e);
-        }}
-        onEnded={(e: React.SyntheticEvent<HTMLVideoElement, Event>) => {
-          e.currentTarget.play();
         }}
       >
         <source
@@ -68,79 +43,83 @@ export default function HeroSection() {
           type="video/mp4"
         />
       </Box>
-
       <Box
-        as="div"
-        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
-      >
-        <Box as="div" className="w-[1000px] h-[1000px] rounded-full" />
-      </Box>
+        position="absolute"
+        inset={0}
+        bgGradient="linear(to-b, blackAlpha.600, blackAlpha.700)"
+      />
 
-      <Container maxW="container.xl" position="relative" zIndex={1}>
+      <Container
+        maxW="container.lg"
+        position="relative"
+        zIndex={1}
+        px={{ base: 4, md: 8 }}
+      >
         <MotionVStack
-          spacing={8}
-          align="center"
+          spacing={6}
           textAlign="center"
-          initial="hidden"
-          animate={isHeroInView ? "visible" : "hidden"}
-          variants={staggerContainer}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
         >
-          <MotionHeading
-            as="h1"
-            size="2xl"
+          <Text
+            fontSize="sm"
             fontWeight="bold"
+            letterSpacing="widest"
+            color="brand.300"
+          >
+            ABOUT US
+          </Text>
+          <Heading
+            as="h1"
+            fontSize={{ base: "4xl", md: "6xl" }}
+            fontWeight="extrabold"
+            lineHeight="1.1"
             maxW="3xl"
             color="white"
-            variants={fadeInUp}
           >
-            About <span className="text-[#AAFF03]">HandFit</span>
-          </MotionHeading>
-          <MotionText
-            fontSize="xl"
-            maxW="2xl"
-            color="gray.400"
-            variants={fadeInUp}
+            Fitness made simple with{" "}
+            <Box as="span" color="brand.300">
+              HandFit
+            </Box>
+          </Heading>
+          <Text fontSize={{ base: "lg", md: "xl" }} maxW="2xl" color="gray.200">
+            We&apos;re building AI-powered workout plans and smart progress
+            tracking to make fitness accessible, enjoyable and effective for
+            everyone.
+          </Text>
+          <Flex
+            gap={3}
+            pt={2}
+            direction={{ base: "column", sm: "row" }}
+            w={{ base: "full", sm: "auto" }}
           >
-            We&apos;re revolutionizing the fitness industry with AI-powered
-            workout plans and smart progress tracking. Our mission is to make
-            fitness accessible, enjoyable, and effective for everyone.
-          </MotionText>
-          <MotionFlex
-            gap={4}
-            variants={fadeInUp}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            <Link href="/auth" passHref>
-              <Button
-                size="lg"
-                bg="brand.300"
-                color="black"
-                borderRadius={30}
-                _hover={{
-                  bg: "brand.400",
-                  boxShadow: "0 0 12px rgba(170, 255, 3, 0.7)",
-                }}
-              >
-                Start Training
-              </Button>
-            </Link>
-            <Link href="/pricing" passHref>
-              <Button
-                size="lg"
-                variant="outline"
-                color="gray.400"
-                borderColor="gray.300"
-                borderRadius={30}
-                _hover={{
-                  bg: "white",
-                  color: "black",
-                }}
-              >
-                View Plans
-              </Button>
-            </Link>
-          </MotionFlex>
+            <Button
+              as={Link}
+              href="/auth"
+              size="lg"
+              bg="brand.300"
+              color="black"
+              borderRadius={30}
+              px={8}
+              _hover={{ bg: "brand.400" }}
+            >
+              Start Training
+            </Button>
+            <Button
+              as={Link}
+              href="/pricing"
+              size="lg"
+              variant="outline"
+              color="white"
+              borderColor="whiteAlpha.600"
+              borderRadius={30}
+              px={8}
+              _hover={{ bg: "white", color: "black", borderColor: "white" }}
+            >
+              View Plans
+            </Button>
+          </Flex>
         </MotionVStack>
       </Container>
     </Box>

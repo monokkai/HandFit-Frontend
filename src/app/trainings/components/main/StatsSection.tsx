@@ -83,7 +83,7 @@ const StatsSection: React.FC = () => {
           key={index}
           initial={shouldReduceMotion ? {} : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, delay: index * 0.1 }}
+          transition={{ duration: 0.25, delay: index * 0.04 }}
           bg="white"
           borderRadius="lg"
           boxShadow="base"

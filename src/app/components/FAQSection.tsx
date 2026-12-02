@@ -17,17 +17,10 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 
 const MotionBox = motion(Box);
-const MotionContainer = motion(Container);
-const MotionAccordionItem = motion(AccordionItem);
 
 const fadeInUp = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 12 },
   visible: { opacity: 1, y: 0 },
-};
-
-const fadeInLeft = {
-  hidden: { opacity: 0, x: -20 },
-  visible: { opacity: 1, x: 0 },
 };
 
 export default function FAQSection() {
@@ -52,40 +45,26 @@ export default function FAQSection() {
       px={{ base: 4, md: 12 }}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true, amount: 0.2 }}
       variants={fadeInUp}
-      transition={{ duration: 0.6 }}
+      transition={{ duration: 0.35, ease: "easeOut" }}
     >
-      <MotionContainer
-        maxW="3xl"
-        textAlign="center"
-        mb={16}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
-        variants={fadeInUp}
-        transition={{ duration: 0.6, delay: 0.2 }}
-      >
+      <Container maxW="3xl" textAlign="center" mb={16}>
         <Heading as="h2" size="2xl" mb={4} color={headingColor}>
           Questions? Answers.
         </Heading>
         <Text fontSize="xl" color={textColor}>
           Find quick answers to the most common questions about HandFit+.
         </Text>
-      </MotionContainer>
+      </Container>
 
       <Container maxW="4xl">
         <Accordion allowToggle>
           {faqItems.map((item, index) => (
-            <MotionAccordionItem
+            <AccordionItem
               key={index}
               borderTopWidth="1px"
               borderColor={itemBorderColor}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={fadeInLeft}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
             >
               <Heading as="h2">
                 <AccordionButton
@@ -104,7 +83,7 @@ export default function FAQSection() {
               <AccordionPanel pb={4} textAlign="left" color={textColor}>
                 {item.answer}
               </AccordionPanel>
-            </MotionAccordionItem>
+            </AccordionItem>
           ))}
         </Accordion>
       </Container>

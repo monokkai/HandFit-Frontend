@@ -21,9 +21,7 @@ const BackButton = () => {
       variant="ghost"
       colorScheme="brand"
       onClick={() => router.push("/")}
-      initial={{ opacity: 0, x: -20 }}
-      animate={{ opacity: 1, x: 0 }}
-      whileHover={{ scale: 1.1, x: -5 }}
+      whileHover={{ x: -3 }}
       whileTap={{ scale: 0.95 }}
       transition={{
         type: "spring",

@@ -32,11 +32,11 @@ import { FaDumbbell, FaUser, FaSignOutAlt } from "react-icons/fa";
 
 const Navbar: React.FC = () => {
   const pathname = usePathname();
-  const isPricingPage = pathname?.startsWith("/pricing");
+  const isPricingPage = false;
   const { isOpen, onOpen, onClose } = useDisclosure();
   const { user, isLoading, logout } = useAuth();
   const [isVisible, setIsVisible] = useState(false);
-  const navbarSpringWidth = useSpring(700, { stiffness: 100, damping: 20 });
+  const navbarSpringWidth = useSpring(700, { stiffness: 300, damping: 35 });
 
   const MotionFlex = motion(Flex);
 
@@ -260,10 +260,10 @@ const Navbar: React.FC = () => {
       <AnimatePresence>
         {isVisible && !isLoading && !user && (
           <motion.div
-            initial={{ x: 70, opacity: 0 }}
+            initial={{ x: 16, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
-            exit={{ x: 70, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 60, damping: 15 }}
+            exit={{ x: 16, opacity: 0 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
           >
             <Button
               bg={pathname === "/login" ? "brand.400" : "brand.300"}

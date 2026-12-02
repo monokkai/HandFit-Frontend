@@ -66,9 +66,9 @@ const ProgressSection: React.FC = () => {
       boxShadow="lg"
       borderRadius="2xl"
       p={{ base: 4, md: 6 }}
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
     >
       <CardBody>
         <Heading size="lg" mb={6} fontWeight="semibold" letterSpacing="-0.5px">

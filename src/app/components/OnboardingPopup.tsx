@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { useUserStore } from "../shared/store/useUserStore";
-import ProfileData from "../shared/interfaces/IProfileData";
+import { useState, useRef } from "react";
+import { useAuth } from "../shared/context/authContext";
+import User from "../shared/interfaces/IUser";
+import { useCreateProfile, useProfile } from "../shared/hooks/useProfile";
+import { getErrorMessage } from "../shared/api/profileService";
 import {
   Modal,
   ModalOverlay,
@@ -31,55 +33,71 @@ import {
   Text,
   Box,
 } from "@chakra-ui/react";
-import axios from "axios";
-import { TRAINING_URL, API_URL } from "../shared/config/api.config";
 
-interface Props {
-  isOpen: boolean;
-  onClose: () => void;
-}
+type FormValues = {
+  age: number;
+  weight: number;
+  height: number;
+  sex: string;
+  trainingGoal: string;
+  workoutsPerWeek: number;
+};
 
-const OnboardingPopup = ({ isOpen, onClose }: Props) => {
-  const { user, setProfile } = useUserStore();
+const initialValues: FormValues = {
+  age: 0,
+  weight: 0,
+  height: 0,
+  sex: "",
+  trainingGoal: "",
+  workoutsPerWeek: 3,
+};
+
+const OnboardingPopup = () => {
+  const { user } = useAuth();
+  const { data: profile, isSuccess } = useProfile(user?.id);
+  const [dismissed, setDismissed] = useState(false);
+
+  const isOpen = !user && isSuccess && profile === null && !dismissed;
+
+  return (
+    <Modal
+      isOpen={isOpen}
+      onClose={() => setDismissed(true)}
+      closeOnOverlayClick={false}
+      size="xl"
+    >
+      <ModalOverlay />
+      <ModalContent bg={"white"}>
+        {user && <OnboardingForm user={user} />}
+      </ModalContent>
+    </Modal>
+  );
+};
+
+const OnboardingForm = ({ user }: { user: User }) => {
   const toast = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
-  const [formData, setFormData] = useState<ProfileData | null>(null);
+  const [formData, setFormData] = useState<FormValues>(initialValues);
+  const createProfile = useCreateProfile();
 
-  useEffect(() => {
-    if (isOpen && user) {
-      setFormData({
-        id: 0,
-        userId: user.id,
-        age: 0,
-        weight: 0,
-        height: 0,
-        sex: "",
-        trainingGoal: "",
-        workoutsPerWeek: 3,
-        currentStreak: 0,
-        longestStreak: 0,
-        totalWorkouts: 0,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        goal: "",
-      });
-      setAvatarFile(null);
-      setAvatarPreview(null);
-    }
-  }, [isOpen, user]);
+  const canSubmit =
+    formData.age > 0 &&
+    formData.weight > 0 &&
+    formData.height > 0 &&
+    !!formData.sex &&
+    !!formData.trainingGoal;
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
     const { name, value } = e.target;
-    if (formData) setFormData({ ...formData, [name]: value } as ProfileData);
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleNumberChange = (name: keyof ProfileData, value: string) => {
-    if (formData)
-      setFormData({ ...formData, [name]: Number(value) } as ProfileData);
+  const handleNumberChange = (name: keyof FormValues, value: string) => {
+    setFormData((prev) => ({ ...prev, [name]: Number(value) || 0 }));
   };
 
   const handleAvatarClick = () => fileInputRef.current?.click();
@@ -94,202 +112,166 @@ const OnboardingPopup = ({ isOpen, onClose }: Props) => {
     }
   };
 
-  const handleSubmit = async () => {
-    if (!user || !formData) return;
+  const handleSubmit = () => {
+    const now = new Date().toISOString();
 
-    try {
-      if (avatarFile) {
-        const form = new FormData();
-        form.append("avatar", avatarFile);
-        await axios.post(`${API_URL}/api/users/avatar`, form, {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-            "Content-Type": "multipart/form-data",
-          },
-        });
-      }
-
-      const payload: any = {
-        ...formData,
-        userId: user.id,
-        age: formData.age || 0,
-        weight: formData.weight || 0,
-        height: formData.height || 0,
-        sex: formData.sex || "",
-        trainingGoal: formData.trainingGoal || "",
-        goal: formData.trainingGoal || "Not Set",
-        workoutsPerWeek: formData.workoutsPerWeek || 3,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      };
-
-      const res = await axios.post<ProfileData>(
-        `${TRAINING_URL}/user-profiles`,
-        payload,
-      );
-
-      setProfile(res.data);
-
-      const userStore = useUserStore.getState();
-      if (userStore.user) {
-        userStore.setUser({ ...userStore.user, hasProfile: true });
-      }
-
-      localStorage.setItem("hasProfile", "true");
-      onClose();
-      toast({ title: "Profile created successfully", status: "success" });
-    } catch (err: any) {
-      toast({
-        title: "Error creating profile",
-        status: "error",
-        description: err.response?.data?.message || "Please try again",
-      });
-    }
+    createProfile.mutate(
+      {
+        avatarFile,
+        payload: {
+          ...formData,
+          userId: user.id,
+          goal: formData.trainingGoal || "Not Set",
+          currentStreak: 0,
+          longestStreak: 0,
+          totalWorkouts: 0,
+          createdAt: now,
+          updatedAt: now,
+        },
+      },
+      {
+        onSuccess: () =>
+          toast({ title: "Profile created successfully", status: "success" }),
+        onError: (err) =>
+          toast({
+            title: "Error creating profile",
+            status: "error",
+            description: getErrorMessage(err) || "Please try again",
+          }),
+      },
+    );
   };
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={onClose}
-      closeOnOverlayClick={false}
-      size="xl"
-    >
-      <ModalOverlay />
-      <ModalContent bg={"white"}>
-        <ModalHeader>Complete Your Profile</ModalHeader>
-        <ModalBody>
-          {formData ? (
-            <VStack bg={"white"} spacing={4}>
-              <FormControl>
-                <FormLabel>Profile Picture</FormLabel>
-                <HStack spacing={4}>
-                  <Box position="relative">
-                    <Avatar
-                      size="xl"
-                      name={user?.username}
-                      src={avatarPreview || undefined}
-                      cursor="pointer"
-                      onClick={handleAvatarClick}
-                      _hover={{ opacity: 0.8 }}
-                      bg="gray.200"
-                    />
-                    <Input
-                      ref={fileInputRef}
-                      type="file"
-                      display="none"
-                      accept="image/*"
-                      onChange={handleAvatarChange}
-                    />
-                  </Box>
-                  <Box>
-                    <Text fontSize="sm" color="gray.600">
-                      Click on the avatar to upload a photo
-                    </Text>
-                    <Text fontSize="xs" color="gray.500">
-                      JPG, PNG, GIF (max 5MB)
-                    </Text>
-                  </Box>
-                </HStack>
-              </FormControl>
+    <>
+      <ModalHeader>Complete Your Profile</ModalHeader>
+      <ModalBody>
+        <VStack bg={"white"} spacing={4}>
+          <FormControl>
+            <FormLabel>Profile Picture</FormLabel>
+            <HStack spacing={4}>
+              <Box position="relative">
+                <Avatar
+                  size="xl"
+                  name={user.username}
+                  src={avatarPreview || undefined}
+                  cursor="pointer"
+                  onClick={handleAvatarClick}
+                  _hover={{ opacity: 0.8 }}
+                  bg="gray.200"
+                />
+                <Input
+                  ref={fileInputRef}
+                  type="file"
+                  display="none"
+                  accept="image/*"
+                  onChange={handleAvatarChange}
+                />
+              </Box>
+              <Box>
+                <Text fontSize="sm" color="gray.600">
+                  Click on the avatar to upload a photo
+                </Text>
+                <Text fontSize="xs" color="gray.500">
+                  JPG, PNG, GIF (max 5MB)
+                </Text>
+              </Box>
+            </HStack>
+          </FormControl>
 
-              <FormControl isRequired>
-                <FormLabel>Age</FormLabel>
-                <NumberInput
-                  min={12}
-                  max={120}
-                  value={formData.age}
-                  onChange={(v) => handleNumberChange("age", v)}
-                >
-                  <NumberInputField name="age" />
-                  <NumberInputStepper>
-                    <NumberIncrementStepper />
-                    <NumberDecrementStepper />
-                  </NumberInputStepper>
-                </NumberInput>
-              </FormControl>
+          <FormControl isRequired>
+            <FormLabel>Age</FormLabel>
+            <NumberInput
+              min={12}
+              max={120}
+              value={formData.age}
+              onChange={(v) => handleNumberChange("age", v)}
+            >
+              <NumberInputField name="age" />
+              <NumberInputStepper>
+                <NumberIncrementStepper />
+                <NumberDecrementStepper />
+              </NumberInputStepper>
+            </NumberInput>
+          </FormControl>
 
-              <FormControl isRequired>
-                <FormLabel>Weight (kg)</FormLabel>
-                <NumberInput
-                  min={30}
-                  max={300}
-                  value={formData.weight}
-                  onChange={(v) => handleNumberChange("weight", v)}
-                >
-                  <NumberInputField name="weight" />
-                </NumberInput>
-              </FormControl>
+          <FormControl isRequired>
+            <FormLabel>Weight (kg)</FormLabel>
+            <NumberInput
+              min={30}
+              max={300}
+              value={formData.weight}
+              onChange={(v) => handleNumberChange("weight", v)}
+            >
+              <NumberInputField name="weight" />
+            </NumberInput>
+          </FormControl>
 
-              <FormControl isRequired>
-                <FormLabel>Height (cm)</FormLabel>
-                <NumberInput
-                  min={100}
-                  max={250}
-                  value={formData.height}
-                  onChange={(v) => handleNumberChange("height", v)}
-                >
-                  <NumberInputField name="height" />
-                </NumberInput>
-              </FormControl>
+          <FormControl isRequired>
+            <FormLabel>Height (cm)</FormLabel>
+            <NumberInput
+              min={100}
+              max={250}
+              value={formData.height}
+              onChange={(v) => handleNumberChange("height", v)}
+            >
+              <NumberInputField name="height" />
+            </NumberInput>
+          </FormControl>
 
-              <FormControl isRequired>
-                <FormLabel>Sex</FormLabel>
-                <Select name="sex" value={formData.sex} onChange={handleChange}>
-                  <option value="">Select sex</option>
-                  <option value="Male">Male</option>
-                  <option value="Female">Female</option>
-                  <option value="Other">Other</option>
-                </Select>
-              </FormControl>
+          <FormControl isRequired>
+            <FormLabel>Sex</FormLabel>
+            <Select name="sex" value={formData.sex} onChange={handleChange}>
+              <option value="">Select sex</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </Select>
+          </FormControl>
 
-              <FormControl isRequired>
-                <FormLabel>Training Goal</FormLabel>
-                <Select
-                  name="trainingGoal"
-                  value={formData.trainingGoal}
-                  onChange={handleChange}
-                >
-                  <option value="">Select goal</option>
-                  <option value="WeightGain">Weight Gain</option>
-                  <option value="WeightLoss">Weight Loss</option>
-                  <option value="Cardio">Cardio</option>
-                </Select>
-              </FormControl>
+          <FormControl isRequired>
+            <FormLabel>Training Goal</FormLabel>
+            <Select
+              name="trainingGoal"
+              value={formData.trainingGoal}
+              onChange={handleChange}
+            >
+              <option value="">Select goal</option>
+              <option value="WeightGain">Weight Gain</option>
+              <option value="WeightLoss">Weight Loss</option>
+              <option value="Cardio">Cardio</option>
+            </Select>
+          </FormControl>
 
-              <FormControl isRequired>
-                <FormLabel>
-                  Workouts per Week: {formData.workoutsPerWeek}
-                </FormLabel>
-                <Slider
-                  min={1}
-                  max={20}
-                  value={formData.workoutsPerWeek}
-                  onChange={(v) =>
-                    setFormData({ ...formData, workoutsPerWeek: v })
-                  }
-                >
-                  <SliderTrack>
-                    <SliderFilledTrack />
-                  </SliderTrack>
-                  <SliderThumb />
-                </Slider>
-              </FormControl>
-            </VStack>
-          ) : (
-            <Text>Loading...</Text>
-          )}
-        </ModalBody>
-        <ModalFooter>
-          <Button
-            colorScheme="blue"
-            onClick={handleSubmit}
-            isDisabled={!formData}
-          >
-            Complete Profile
-          </Button>
-        </ModalFooter>
-      </ModalContent>
-    </Modal>
+          <FormControl isRequired>
+            <FormLabel>Workouts per Week: {formData.workoutsPerWeek}</FormLabel>
+            <Slider
+              min={1}
+              max={20}
+              value={formData.workoutsPerWeek}
+              onChange={(v) =>
+                setFormData((prev) => ({ ...prev, workoutsPerWeek: v }))
+              }
+            >
+              <SliderTrack>
+                <SliderFilledTrack />
+              </SliderTrack>
+              <SliderThumb />
+            </Slider>
+          </FormControl>
+        </VStack>
+      </ModalBody>
+      <ModalFooter>
+        <Button
+          colorScheme="blue"
+          onClick={handleSubmit}
+          isDisabled={!canSubmit}
+          isLoading={createProfile.isPending}
+        >
+          Complete Profile
+        </Button>
+      </ModalFooter>
+    </>
   );
 };
 

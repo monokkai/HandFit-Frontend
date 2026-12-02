@@ -1,132 +1,106 @@
-import {
-  Button,
-  Flex,
-  Text,
-  Box,
-  Image,
-  useColorModeValue,
-  Heading,
-} from "@chakra-ui/react";
+import { Button, Flex, Text, Box, Image, Heading } from "@chakra-ui/react";
+import Link from "next/link";
 import React from "react";
 
+const features = [
+  {
+    eyebrow: "ANALYTICS",
+    title: "Smart Fitness Analytics Dashboard",
+    text: "Experience a revolutionary way to track your fitness journey with our intelligent analytics dashboard. Monitor workouts, progress, and achievements in real-time, making your fitness goals more achievable than ever.",
+    button: "Start Training",
+    href: "/trainings",
+    image: "http://localhost:80/photo/macbook.png",
+    alt: "MacBook with website",
+    imageWidth: "100%",
+    reverse: false,
+  },
+  {
+    eyebrow: "WORKOUTS",
+    title: "Personalized Workout Plans",
+    text: "Get customized workout routines tailored to your fitness level and goals. Our system adapts to your progress, ensuring you're always challenged but never overwhelmed.",
+    button: "View Plans",
+    href: "/pricing",
+    image: "http://localhost:80/photo/iphone.png",
+    alt: "Workout plans interface",
+    imageWidth: "45%",
+    reverse: true,
+  },
+];
+
 const InovateSection: React.FC = () => {
-  const borderColor = useColorModeValue("gray.200", "gray.700");
-  const textColor = useColorModeValue("gray.500", "gray.400");
   return (
     <Box>
-      <Flex
-        direction={{ base: "column", md: "row" }}
-        align="center"
-        justify="space-between"
-        gap={{ base: 12, md: 20 }}
-        maxW="7xl"
-        mx="auto"
-        mb={{ base: 16, md: 24 }}
-      >
-        <Box
-          flex="1"
-          maxW={{ base: "100%", md: "600px" }}
-          rounded="2xl"
-          overflow="hidden"
-          borderColor={borderColor}
+      {features.map((feature) => (
+        <Flex
+          key={feature.title}
+          direction={{
+            base: "column",
+            md: feature.reverse ? "row-reverse" : "row",
+          }}
+          align="center"
+          justify="space-between"
+          gap={{ base: 10, md: 20 }}
+          maxW="7xl"
+          mx="auto"
+          mb={{ base: 16, md: 28 }}
         >
-          <Image
-            src="http://localhost:80/photo/macbook.png"
-            alt="MacBook with website"
-            style={{ width: "100%", height: "auto", display: "block" }}
-          />
-        </Box>
+          <Flex
+            flex="1"
+            w="full"
+            maxW={{ base: "100%", md: "600px" }}
+            justify="center"
+            align="center"
+            bg="gray.50"
+            rounded="3xl"
+            p={{ base: 6, md: 10 }}
+          >
+            <Image
+              src={feature.image}
+              alt={feature.alt}
+              w={feature.imageWidth}
+              h="auto"
+              display="block"
+            />
+          </Flex>
 
-        <Box flex="1" maxW={{ base: "100%", md: "480px" }} color={textColor}>
-          <Heading
-            as="h2"
-            size="xl"
-            mb={5}
-            color="gray.700"
-            fontWeight="extrabold"
-          >
-            Smart Fitness Analytics Dashboard
-          </Heading>
-          <Text fontSize="lg" mb={8} lineHeight="tall">
-            Experience a revolutionary way to track your fitness journey with
-            our intelligent analytics dashboard. Monitor workouts, progress, and
-            achievements in real-time, making your fitness goals more achievable
-            than ever.
-          </Text>
-          <Button
-            size="lg"
-            colorScheme="brand"
-            borderRadius={30}
-            _hover={{
-              bg: "brand.400",
-              boxShadow: useColorModeValue(
-                "0 0 12px rgba(170, 255, 3, 0.7)",
-                "0 0 12px rgba(170, 255, 3, 0.7)",
-              ),
-            }}
-          >
-            Start Training
-          </Button>
-        </Box>
-      </Flex>
-      <Flex
-        direction={{ base: "column", md: "row" }}
-        align="center"
-        justify="space-between"
-        gap={{ base: 12, md: 20 }}
-        maxW="7xl"
-        mx="auto"
-        mb={{ base: 16, md: 24 }}
-      >
-        <Box flex="1" maxW={{ base: "100%", md: "480px" }} color={textColor}>
-          <Heading
-            as="h2"
-            size="xl"
-            mb={5}
-            color="gray.700"
-            fontWeight="extrabold"
-          >
-            Personalized Workout Plans
-          </Heading>
-          <Text fontSize="lg" mb={8} lineHeight="tall">
-            Get customized workout routines tailored to your fitness level and
-            goals. Our system adapts to your progress, ensuring you&apos;re
-            always challenged but never overwhelmed. Track your performance
-            metrics and celebrate your achievements with our comprehensive
-            progress tracking system.
-          </Text>
-          <Button
-            size="lg"
-            colorScheme="brand"
-            borderRadius={30}
-            _hover={{
-              bg: "brand.400",
-              boxShadow: useColorModeValue(
-                "0 0 12px rgba(170, 255, 3, 0.7)",
-                "0 0 12px rgba(170, 255, 3, 0.7)",
-              ),
-            }}
-          >
-            View Plans
-          </Button>
-        </Box>
-
-        <Box
-          flex="1"
-          maxW={{ base: "100%", md: "600px" }}
-          rounded="2xl"
-          overflow="hidden"
-          borderColor={borderColor}
-          display={"flex"}
-          justifyContent={"center"}
-        >
-          <Image
-            src="http://localhost:80/photo/iphone.png"
-            alt="Workout plans interface"
-            width={"40%"}
-          />
-        </Box>
-      </Flex>
+          <Box flex="1" maxW={{ base: "100%", md: "480px" }}>
+            <Text
+              fontSize="sm"
+              fontWeight="bold"
+              letterSpacing="wider"
+              color="brand.600"
+              mb={3}
+            >
+              {feature.eyebrow}
+            </Text>
+            <Heading
+              as="h2"
+              fontSize={{ base: "2xl", md: "4xl" }}
+              lineHeight="1.15"
+              mb={5}
+              color="gray.800"
+              fontWeight="extrabold"
+            >
+              {feature.title}
+            </Heading>
+            <Text fontSize="lg" mb={8} lineHeight="tall" color="gray.500">
+              {feature.text}
+            </Text>
+            <Button
+              as={Link}
+              href={feature.href}
+              size="lg"
+              bg="brand.300"
+              color="black"
+              borderRadius={30}
+              px={8}
+              _hover={{ bg: "brand.400" }}
+            >
+              {feature.button}
+            </Button>
+          </Box>
+        </Flex>
+      ))}
     </Box>
   );
 };

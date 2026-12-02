@@ -227,9 +227,9 @@ const CategoriesSection: React.FC = () => {
           return (
             <MotionCard
               key={level.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.25 }}
               bg="white"
               borderRadius="2xl"
               boxShadow="xl"

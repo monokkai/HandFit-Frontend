@@ -9,7 +9,7 @@ interface LevelHeaderProps {
 }
 
 export const LevelHeader: React.FC<LevelHeaderProps> = ({ level }) => (
-  <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
+  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
     <VStack spacing={4} textAlign="center">
       <Badge colorScheme="blue" fontSize="lg" px={4} py={1}>
         Level {level.id}

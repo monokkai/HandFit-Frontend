@@ -17,9 +17,9 @@ export default function CompletionScreen({
   return (
     <Center minH="100vh" bg="white">
       <MotionBox
-        initial={{ opacity: 0, scale: 0.8 }}
+        initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.25 }}
       >
         <VStack spacing={8} textAlign="center">
           <Heading size="2xl" color="green.500">

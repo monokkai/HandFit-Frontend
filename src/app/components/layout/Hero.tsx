@@ -8,19 +8,10 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "../../shared/context/authContext";
 
 const fadeIn = (delay: number = 0) => ({
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 0, y: 12 },
   animate: { opacity: 1, y: 0 },
-  transition: { delay, duration: 0.8, ease: "easeOut" },
+  transition: { delay, duration: 0.4, ease: "easeOut" },
 });
-
-const pulseAnimation = {
-  scale: [1, 1.05, 1],
-  transition: {
-    duration: 1.5,
-    repeat: Infinity,
-    ease: "easeInOut",
-  },
-};
 
 const Hero: React.FC = () => {
   const count = useMotionValue(0);
@@ -31,7 +22,7 @@ const Hero: React.FC = () => {
   const { user, isLoading } = useAuth();
 
   useEffect(() => {
-    const animation = animate(count, 14000, { duration: 3 });
+    const animation = animate(count, 14000, { duration: 1.2, ease: "easeOut" });
     return animation.stop;
   }, [count]);
 
@@ -80,7 +71,7 @@ const Hero: React.FC = () => {
         as="div"
         className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
       >
-        <motion.h1 {...fadeIn(0.2)} className="text-4xl sm:text-6xl text-white">
+        <motion.h1 {...fadeIn(0)} className="text-4xl sm:text-6xl text-white">
           Stay fit, healthy <br className="sm:hidden" />
           <span className="text-[#AAFF03] dark:text-[#AAFF03] font-bold">
             with HandFit
@@ -88,7 +79,7 @@ const Hero: React.FC = () => {
         </motion.h1>
 
         <motion.p
-          {...fadeIn(0.4)}
+          {...fadeIn(0.08)}
           className="mt-6 text-lg sm:text-xl max-w-2xl mx-auto text-gray-200"
         >
           <strong>Personalized Workouts & Smart Progress Tracking</strong>: Get
@@ -97,9 +88,9 @@ const Hero: React.FC = () => {
           motivating feedback to help you stay on top of your goals.
         </motion.p>
 
-        <motion.div {...fadeIn(0.6)} className="mt-10">
+        <motion.div {...fadeIn(0.16)} className="mt-10">
           <motion.button
-            animate={pulseAnimation}
+            whileTap={{ scale: 0.97 }}
             onClick={handleClick}
             className="inline-flex rounded-[30px] items-center px-8 py-4 text-base font-medium text-black bg-[#AAFF03] hover:bg-[#8cdb00] transition-all group shadow-lg shadow-[#AAFF03]/20"
             aria-label="Start your fitness journey"
@@ -109,7 +100,7 @@ const Hero: React.FC = () => {
           </motion.button>
         </motion.div>
 
-        <motion.div {...fadeIn(0.8)} className="mt-8 text-white">
+        <motion.div {...fadeIn(0.24)} className="mt-8 text-white">
           Join{" "}
           <motion.span className="font-bold text-[#AAFF03] dark:text-[#AAFF03]">
             {rounded}

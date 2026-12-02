@@ -169,10 +169,10 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({
       <AnimatePresence>
         {isOpen && (
           <MotionModalContent
-            initial={{ opacity: 0, scale: 0.8, y: -50 }}
+            initial={{ opacity: 0, scale: 0.96, y: -8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 50 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
+            exit={{ opacity: 0, scale: 0.96, y: 8 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
             mx={4}
             bg={"white"}
           >

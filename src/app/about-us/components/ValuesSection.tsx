@@ -1,4 +1,13 @@
-import { Container, VStack, Heading, Text, SimpleGrid, Icon, useColorModeValue, Box } from "@chakra-ui/react";
+import {
+  Container,
+  VStack,
+  Heading,
+  Text,
+  SimpleGrid,
+  Icon,
+  useColorModeValue,
+  Box,
+} from "@chakra-ui/react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import values from "./utils/values";
@@ -29,8 +38,6 @@ const staggerContainer = {
     },
   },
 };
-
-
 
 export default function ValuesSection() {
   const valuesRef = useRef(null);
@@ -92,9 +99,7 @@ export default function ValuesSection() {
                 <Heading as="h3" size="md" color={headingColor}>
                   {value.title}
                 </Heading>
-                <Text color={textColor}>
-                  {value.description}
-                </Text>
+                <Text color={textColor}>{value.description}</Text>
               </MotionVStack>
             ))}
           </MotionSimpleGrid>
@@ -102,4 +107,4 @@ export default function ValuesSection() {
       </Container>
     </Box>
   );
-} 
+}

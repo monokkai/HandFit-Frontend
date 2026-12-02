@@ -8,7 +8,7 @@ const MotionCard = motion(Card);
 
 const EmptyCategoryCard: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
-  
+
   return (
     <MotionCard
       initial={shouldReduceMotion ? {} : { opacity: 0, y: 10 }}
@@ -31,6 +31,6 @@ const EmptyCategoryCard: React.FC = () => {
       </CardBody>
     </MotionCard>
   );
-}
+};
 
-export default EmptyCategoryCard; 
+export default EmptyCategoryCard;

@@ -152,7 +152,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         sendCookieDataToServer(response.data.token).catch((error) => {
           console.log(
             "Cookie setup after login completed with warnings:",
-            error
+            error,
           );
         });
 
@@ -164,7 +164,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setIsLoading(false);
       }
     },
-    [clearAuthState, router]
+    [clearAuthState, router],
   );
 
   const logout = useCallback(async () => {

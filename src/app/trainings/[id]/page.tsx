@@ -40,10 +40,10 @@ export default function TrainingLevelPage() {
     startWorkout,
     pauseWorkout,
     stopWorkout,
-    completeLevel
+    completeLevel,
   } = useWorkoutTimer({
     levelData,
-    onComplete: () => {}
+    onComplete: () => {},
   });
 
   const handleStart = () => {
@@ -105,10 +105,7 @@ export default function TrainingLevelPage() {
 
   if (showCompletion) {
     return (
-      <CompletionScreen
-        earnedXP={earnedXP}
-        onContinue={() => router.back()}
-      />
+      <CompletionScreen earnedXP={earnedXP} onContinue={() => router.back()} />
     );
   }
 
@@ -137,17 +134,24 @@ export default function TrainingLevelPage() {
           </Badge>
         </VStack>
 
-        <HStack spacing={{ base: 4, lg: 8 }} align="start" flexDir={{ base: "column", lg: "row" }}>
+        <HStack
+          spacing={{ base: 4, lg: 8 }}
+          align="start"
+          flexDir={{ base: "column", lg: "row" }}
+        >
           <Box flex={1} w="full">
             <VStack spacing={4}>
               <VideoPlayer
                 selectedWorkoutId={selectedWorkout}
                 isPlaying={isPlaying}
                 timeLeft={timeLeft}
-                currentWorkoutTitle={levelData.workouts.find(w => w.id === selectedWorkout)?.title}
+                currentWorkoutTitle={
+                  levelData.workouts.find((w) => w.id === selectedWorkout)
+                    ?.title
+                }
                 level={levelId}
               />
-              
+
               <WorkoutControls
                 selectedWorkout={selectedWorkout}
                 isPlaying={isPlaying}

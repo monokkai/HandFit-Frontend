@@ -13,7 +13,7 @@ export default function LayoutWrapper({
   const pathname = usePathname();
   const hideNavbarPaths = ["/profile"];
   const shouldHideNavbar = hideNavbarPaths.some((path) =>
-    pathname?.startsWith(path)
+    pathname?.startsWith(path),
   );
 
   return (

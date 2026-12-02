@@ -1,28 +1,28 @@
 export const generatePath = (
-    index: number,
-    isMobile: boolean
+  index: number,
+  isMobile: boolean,
 ): { x: string; y: number } => {
-    if (isMobile) {
-        return {
-            x: "50%",
-            y: index * 200,
-        };
-    }
-
-    const isAlternating = index % 2 === 1;
+  if (isMobile) {
     return {
-        x: isAlternating ? "65%" : "35%",
-        y: index * 180,
+      x: "50%",
+      y: index * 200,
     };
+  }
+
+  const isAlternating = index % 2 === 1;
+  return {
+    x: isAlternating ? "65%" : "35%",
+    y: index * 180,
+  };
 };
 
 export const generateSvgPath = (isMobile: boolean): string => {
-    if (isMobile) {
-        return `M 50% 60 
+  if (isMobile) {
+    return `M 50% 60 
               L 50% 1600`;
-    }
+  }
 
-    return `M 35% 60 
+  return `M 35% 60 
             L 35% 120
             C 35% 150, 65% 150, 65% 180
             L 65% 240

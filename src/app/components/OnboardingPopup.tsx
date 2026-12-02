@@ -71,7 +71,7 @@ const OnboardingPopup = ({ isOpen, onClose }: Props) => {
   }, [isOpen, user]);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
     const { name, value } = e.target;
     if (formData) setFormData({ ...formData, [name]: value } as ProfileData);
@@ -102,9 +102,9 @@ const OnboardingPopup = ({ isOpen, onClose }: Props) => {
         const form = new FormData();
         form.append("avatar", avatarFile);
         await axios.post(`${API_URL}/api/users/avatar`, form, {
-          headers: { 
+          headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
-            'Content-Type': 'multipart/form-data'
+            "Content-Type": "multipart/form-data",
           },
         });
       }
@@ -125,7 +125,7 @@ const OnboardingPopup = ({ isOpen, onClose }: Props) => {
 
       const res = await axios.post<ProfileData>(
         `${TRAINING_URL}/user-profiles`,
-        payload
+        payload,
       );
 
       setProfile(res.data);

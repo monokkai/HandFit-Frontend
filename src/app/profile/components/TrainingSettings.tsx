@@ -36,7 +36,7 @@ const TrainingSettings: React.FC = () => {
 
       try {
         const response = await axios.get<ProfileData>(
-          `${TRAINING_URL}/user-profiles/${user.id}`
+          `${TRAINING_URL}/user-profiles/${user.id}`,
         );
 
         const { trainingGoal = "Not Set", workoutsPerWeek = 3 } = response.data;

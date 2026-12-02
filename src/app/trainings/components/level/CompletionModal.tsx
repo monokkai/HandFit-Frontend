@@ -1,6 +1,14 @@
 "use client";
 
-import { Center, VStack, Heading, Text, Badge, Button, Icon } from "@chakra-ui/react";
+import {
+  Center,
+  VStack,
+  Heading,
+  Text,
+  Badge,
+  Button,
+  Icon,
+} from "@chakra-ui/react";
 import { FaTrophy } from "react-icons/fa";
 import { motion } from "framer-motion";
 
@@ -12,7 +20,11 @@ interface CompletionModalProps {
   onContinue: () => void;
 }
 
-export default function CompletionModal({ earnedXP, totalTime, onContinue }: CompletionModalProps) {
+export default function CompletionModal({
+  earnedXP,
+  totalTime,
+  onContinue,
+}: CompletionModalProps) {
   const minutes = Math.floor(totalTime / 60);
   const seconds = totalTime % 60;
 
@@ -37,14 +49,10 @@ export default function CompletionModal({ earnedXP, totalTime, onContinue }: Com
             +{earnedXP} XP
           </Badge>
           <Text fontSize="md" color="gray.500">
-            Total time: {minutes}:{seconds.toString().padStart(2, '0')}
+            Total time: {minutes}:{seconds.toString().padStart(2, "0")}
           </Text>
         </VStack>
-        <Button
-          colorScheme="blue"
-          size="lg"
-          onClick={onContinue}
-        >
+        <Button colorScheme="blue" size="lg" onClick={onContinue}>
           Continue Training
         </Button>
       </MotionVStack>

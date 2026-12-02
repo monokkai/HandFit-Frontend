@@ -11,7 +11,7 @@ const LayoutWrapper: React.FC<{ children: React.ReactNode }> = ({
   const pathname = usePathname();
   const hideNavbarPaths = ["/trainings"];
   const shouldHideNavbar = hideNavbarPaths.some((path) =>
-    pathname?.startsWith(path)
+    pathname?.startsWith(path),
   );
 
   return (

@@ -61,9 +61,10 @@ const CategoriesSection: React.FC = () => {
         fetchUserData();
       }
     };
-    
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () =>
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
   }, [user, authLoading]);
 
   // Also refresh when component mounts after navigation

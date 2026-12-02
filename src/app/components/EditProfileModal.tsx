@@ -117,7 +117,7 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({
               "Content-Type": "multipart/form-data",
               Authorization: `Bearer ${localStorage.getItem("token")}`,
             },
-          }
+          },
         );
         newAvatarUrl = response.data.avatarUrl;
       }
@@ -138,7 +138,7 @@ const EditProfileModal: React.FC<EditProfileModalProps> = ({
             "Content-Type": "application/json",
           },
           withCredentials: true,
-        }
+        },
       );
 
       onUpdate(response.data.user || response.data);

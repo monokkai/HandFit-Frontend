@@ -52,12 +52,12 @@ export default function Cards() {
   const bg = useColorModeValue("gray.900", "gray.900");
   const cardBg = useColorModeValue(
     "rgba(255, 255, 255, 0.05)",
-    "rgba(255, 255, 255, 0.05)"
+    "rgba(255, 255, 255, 0.05)",
   );
   const textColor = useColorModeValue("white", "white");
   const borderColor = useColorModeValue(
     "rgba(255, 255, 255, 0.1)",
-    "rgba(255, 255, 255, 0.1)"
+    "rgba(255, 255, 255, 0.1)",
   );
   const accentColor = useColorModeValue("brand.300", "brand.300");
   const accentHover = useColorModeValue("brand.400", "brand.400");

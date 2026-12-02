@@ -10,7 +10,10 @@ interface CompletionScreenProps {
   onContinue: () => void;
 }
 
-export default function CompletionScreen({ earnedXP, onContinue }: CompletionScreenProps) {
+export default function CompletionScreen({
+  earnedXP,
+  onContinue,
+}: CompletionScreenProps) {
   return (
     <Center minH="100vh" bg="white">
       <MotionBox
@@ -30,11 +33,7 @@ export default function CompletionScreen({ earnedXP, onContinue }: CompletionScr
               +{earnedXP} XP
             </Badge>
           </VStack>
-          <Button
-            colorScheme="blue"
-            size="lg"
-            onClick={onContinue}
-          >
+          <Button colorScheme="blue" size="lg" onClick={onContinue}>
             Continue Training
           </Button>
         </VStack>

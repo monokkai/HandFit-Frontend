@@ -8,7 +8,11 @@ interface WorkoutTimerProps {
   selectedWorkout: number | null;
 }
 
-export default function WorkoutTimer({ timeLeft, isPlaying, selectedWorkout }: WorkoutTimerProps) {
+export default function WorkoutTimer({
+  timeLeft,
+  isPlaying,
+  selectedWorkout,
+}: WorkoutTimerProps) {
   if (!selectedWorkout || !isPlaying) return null;
 
   const minutes = Math.floor(timeLeft / 60);
@@ -28,13 +32,13 @@ export default function WorkoutTimer({ timeLeft, isPlaying, selectedWorkout }: W
     >
       <VStack spacing={4}>
         <Text fontSize="3xl" fontWeight="bold" color="blue.600">
-          {minutes}:{seconds.toString().padStart(2, '0')}
+          {minutes}:{seconds.toString().padStart(2, "0")}
         </Text>
-        <Progress 
-          value={progress} 
-          colorScheme="blue" 
-          size="lg" 
-          w="100%" 
+        <Progress
+          value={progress}
+          colorScheme="blue"
+          size="lg"
+          w="100%"
           borderRadius="full"
         />
         <Text fontSize="sm" color="gray.500">

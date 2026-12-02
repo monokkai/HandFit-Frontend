@@ -15,7 +15,14 @@ interface WorkoutControlsProps {
   onCompleteLevel?: () => void;
 }
 
-export default function WorkoutControls({ selectedWorkout, isPlaying, onStart, onPause, onStop, onCompleteLevel }: WorkoutControlsProps) {
+export default function WorkoutControls({
+  selectedWorkout,
+  isPlaying,
+  onStart,
+  onPause,
+  onStop,
+  onCompleteLevel,
+}: WorkoutControlsProps) {
   return (
     <AnimatePresence>
       {selectedWorkout && (
@@ -43,11 +50,7 @@ export default function WorkoutControls({ selectedWorkout, isPlaying, onStart, o
               Stop
             </Button>
             {onCompleteLevel && (
-              <Button
-                colorScheme="purple"
-                size="lg"
-                onClick={onCompleteLevel}
-              >
+              <Button colorScheme="purple" size="lg" onClick={onCompleteLevel}>
                 Complete Level (Test)
               </Button>
             )}

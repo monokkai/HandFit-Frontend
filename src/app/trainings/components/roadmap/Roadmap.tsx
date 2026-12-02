@@ -7,12 +7,13 @@ import { FaBook } from "react-icons/fa";
 import { PathNode } from "../../interfaces/ITraining";
 import { containerVariants, itemVariants } from "../../utils/animations";
 import { generatePath, generateSvgPath } from "../../utils/utilities";
+import { useAuth } from "../../../shared/context/authContext";
+import useUserProfile from "../../../shared/hooks/useUserProfile";
 
-const nodes: PathNode[] = [
+const baseNodes: Omit<PathNode, "isCompleted" | "isLocked">[] = [
   {
     type: "level",
     level: 1,
-    isCompleted: true,
     difficulty: "easy",
     xp: 50,
     exerciseCount: 3,
@@ -20,29 +21,26 @@ const nodes: PathNode[] = [
   {
     type: "level",
     level: 2,
-    isCompleted: true,
     difficulty: "easy",
     xp: 75,
     exerciseCount: 4,
   },
   { type: "level", level: 3, difficulty: "medium", xp: 100, exerciseCount: 5 },
-  { type: "story", isLocked: false },
+  { type: "story" },
   {
     type: "level",
     level: 4,
     difficulty: "medium",
     xp: 100,
     exerciseCount: 5,
-    isLocked: true,
   },
-  { type: "chest", isLocked: true },
+  { type: "chest" },
   {
     type: "level",
     level: 5,
     difficulty: "medium",
     xp: 125,
     exerciseCount: 6,
-    isLocked: true,
   },
   {
     type: "level",
@@ -50,21 +48,36 @@ const nodes: PathNode[] = [
     difficulty: "hard",
     xp: 150,
     exerciseCount: 6,
-    isLocked: true,
   },
-  { type: "story", isLocked: true },
+  { type: "story" },
   {
     type: "level",
     level: 7,
     difficulty: "hard",
     xp: 200,
     exerciseCount: 7,
-    isLocked: true,
   },
 ];
 
 const Roadmap: React.FC = () => {
   const isMobile = useBreakpointValue({ base: true, md: false }) ?? false;
+  const { user } = useAuth();
+  const { data: profile } = useUserProfile(user?.id);
+
+  const userXP = profile?.totalXP || 0;
+  const userLevel = profile?.currentLevel || 1;
+
+  // Generate nodes with dynamic completion status
+  const nodes: PathNode[] = baseNodes.map((node) => {
+    if (node.type === "level") {
+      const isCompleted = userXP >= node.level! * 50; // 50 XP per level
+      const isLocked = node.level! > userLevel;
+      return { ...node, isCompleted, isLocked };
+    }
+    // For story/chest nodes, unlock based on surrounding levels
+    const isLocked = userLevel < 2;
+    return { ...node, isLocked };
+  });
 
   return (
     <Box

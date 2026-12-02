@@ -65,7 +65,7 @@ const Navbar: React.FC = () => {
   });
 
   const topMenuItems = filteredItems.filter(
-    (item) => !["/trainings", "/profile"].includes(item.href)
+    (item) => !["/trainings", "/profile"].includes(item.href),
   );
 
   const hoverGlow = {
@@ -77,7 +77,7 @@ const Navbar: React.FC = () => {
 
   const handleClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
+    href: string,
   ) => {
     if (href.includes("#faq-section")) {
       e.preventDefault();

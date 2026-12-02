@@ -1,9 +1,7 @@
-import React from 'react'
+import React from "react";
 
 const WorkoutsCards = () => {
-  return (
-    <div>WorkoutsCards</div>
-  )
-}
+  return <div>WorkoutsCards</div>;
+};
 
-export default WorkoutsCards
+export default WorkoutsCards;

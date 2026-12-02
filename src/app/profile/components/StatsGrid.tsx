@@ -39,14 +39,20 @@ const StatsGrid: React.FC = () => {
         refetch();
       }
     };
-    
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () =>
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
   }, [user?.id, refetch]);
 
   useEffect(() => {
     if (profile) {
-      const { currentStreak = 0, totalWorkouts = 0, totalXP = 0, currentLevel = 1 } = profile;
+      const {
+        currentStreak = 0,
+        totalWorkouts = 0,
+        totalXP = 0,
+        currentLevel = 1,
+      } = profile;
 
       setStats([
         {

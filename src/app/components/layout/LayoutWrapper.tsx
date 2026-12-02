@@ -18,7 +18,7 @@ export default function LayoutWrapper({
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
   const hideNavbarPaths = ["/auth", "/signup", "/trainings", "/profile"];
   const shouldHideNavbar = hideNavbarPaths.some((path) =>
-    pathname?.startsWith(path)
+    pathname?.startsWith(path),
   );
 
   useEffect(() => {
@@ -34,9 +34,9 @@ export default function LayoutWrapper({
     <Box>
       {!shouldHideNavbar && <Navbar />}
       <Box as="main" className="bg-white text-white">
-        <OnboardingPopup 
-          isOpen={isOnboardingOpen} 
-          onClose={() => setIsOnboardingOpen(false)} 
+        <OnboardingPopup
+          isOpen={isOnboardingOpen}
+          onClose={() => setIsOnboardingOpen(false)}
         />
         {children}
       </Box>

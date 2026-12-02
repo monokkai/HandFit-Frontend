@@ -23,14 +23,14 @@ const StatsSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
   const { user } = useAuth();
   const { data: profile, loading, refetch } = useUserProfile(user?.id);
-  
+
   const stats = {
     totalXP: profile?.totalXP || 0,
     currentLevel: profile?.currentLevel || 1,
     totalWorkouts: profile?.totalWorkouts || 0,
-    currentStreak: profile?.currentStreak || 0
+    currentStreak: profile?.currentStreak || 0,
   };
-  
+
   // Refresh stats when page becomes visible
   useEffect(() => {
     const handleVisibilityChange = () => {
@@ -38,11 +38,12 @@ const StatsSection: React.FC = () => {
         refetch();
       }
     };
-    
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () =>
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
   }, [user?.id, refetch]);
-  
+
   // Refresh stats every 5 seconds when on trainings page
   useEffect(() => {
     const interval = setInterval(() => {
@@ -50,7 +51,7 @@ const StatsSection: React.FC = () => {
         refetch();
       }
     }, 5000);
-    
+
     return () => clearInterval(interval);
   }, [user?.id, refetch]);
 

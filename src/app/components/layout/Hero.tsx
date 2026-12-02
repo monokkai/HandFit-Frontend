@@ -25,7 +25,7 @@ const pulseAnimation = {
 const Hero: React.FC = () => {
   const count = useMotionValue(0);
   const rounded = useTransform(count, (latest) =>
-    Math.round(latest).toLocaleString()
+    Math.round(latest).toLocaleString(),
   );
   const router = useRouter();
   const { user, isLoading } = useAuth();

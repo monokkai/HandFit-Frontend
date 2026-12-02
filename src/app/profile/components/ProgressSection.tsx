@@ -39,7 +39,7 @@ const ProgressSection: React.FC = () => {
         ? Math.min(
             100,
             ((profile.totalWorkouts || 0) / (profile.workoutsPerWeek || 3)) *
-              100
+              100,
           )
         : 0,
       color: "blue",

@@ -18,8 +18,17 @@ export default function VideoPlayer({
   currentWorkoutTitle,
   level,
 }: VideoPlayerProps) {
-  const videoUrl = selectedWorkoutId ? getVideoUrl(level, selectedWorkoutId) : null;
-  console.log('Video URL:', videoUrl, 'Level:', level, 'WorkoutId:', selectedWorkoutId);
+  const videoUrl = selectedWorkoutId
+    ? getVideoUrl(level, selectedWorkoutId)
+    : null;
+  console.log(
+    "Video URL:",
+    videoUrl,
+    "Level:",
+    level,
+    "WorkoutId:",
+    selectedWorkoutId,
+  );
 
   return (
     <VStack spacing={4}>

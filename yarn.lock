@@ -962,21 +962,25 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/query-core@npm:5.83.1":
-  version: 5.83.1
-  resolution: "@tanstack/query-core@npm:5.83.1"
-  checksum: 10c0/3eeacf678fcf9803585f1be74979548a33c7f659b8d5f33c1e3b3834ef3b9f3401070b2e2d38bbaa9c6e5a3c359baaa3828078e38007b7c99fb8c9f1e3911142
+"@tanstack/query-core@npm:5.108.4":
+  version: 5.108.4
+  resolution: "@tanstack/query-core@npm:5.108.4"
+  checksum: 10c0/3ea20c613e0800b82ccee872a3946b8030156003b8cc15a9c6615b6ce1bd49e4c77935585353f7409a2168c52fc2c02f2d0b619637e77d4f0028f270fb64f17e
   languageName: node
   linkType: hard
 
-"@tanstack/react-query@npm:^5.83.0":
-  version: 5.84.1
-  resolution: "@tanstack/react-query@npm:5.84.1"
+"@tanstack/react-query@npm:^5.108.4":
+  version: 5.108.4
+  resolution: "@tanstack/react-query@npm:5.108.4"
   dependencies:
-    "@tanstack/query-core": "npm:5.83.1"
+    "@tanstack/query-core": "npm:5.108.4"
   peerDependencies:
+    "@types/react": ^18 || ^19
     react: ^18 || ^19
-  checksum: 10c0/a57fed2e6f3c7a42309383e03056f1ff1506ad5fdc8d20a1a6a945006442e71871dfd5eac6e90fb8a506036b2e8a2a5463fa0f5bed826de170aa5926a4728f99
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/63c2f6c4f99b0c023c26b4b851b25170c402d15001cb6d4c5821dd389a108ea7c1d7ffd91d8d833fde6d8ce011ef01a2dcd3f00a3b8a8870db4b933279a7756b
   languageName: node
   linkType: hard
 
@@ -1681,6 +1685,47 @@ __metadata:
   checksum: 10c0/7c6e0db4cf8ca4bba1814bf56ca6367fda10f6223078181db6bf8629bd3059485df0ad7a53665e2fb77d4dfa99ae6d1b5dc987bd3f88b5fca5134c6fa874d37a
   languageName: node
   linkType: hard
+
+"HandFit-Frontend@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "HandFit-Frontend@workspace:."
+  dependencies:
+    "@auth/core": "npm:^0.40.0"
+    "@chakra-ui/color-mode": "npm:^2.2.0"
+    "@chakra-ui/hooks": "npm:^2.4.5"
+    "@chakra-ui/icons": "npm:^2.2.4"
+    "@chakra-ui/react": "npm:^2.10.9"
+    "@chakra-ui/styled-system": "npm:^2.12.4"
+    "@chakra-ui/system": "npm:^2.6.2"
+    "@chakra-ui/theme": "npm:^3.4.9"
+    "@chakra-ui/theme-tools": "npm:^2.2.9"
+    "@chakra-ui/utils": "npm:^2.2.5"
+    "@emotion/react": "npm:^11.14.0"
+    "@emotion/styled": "npm:^11.14.0"
+    "@szhsin/react-menu": "npm:^4.4.1"
+    "@tanstack/react-query": "npm:^5.108.4"
+    "@types/axios": "npm:^0.9.36"
+    "@types/node": "npm:^20"
+    "@types/react": "npm:^18"
+    "@types/react-dom": "npm:^18"
+    "@xyflow/react": "npm:^12.6.4"
+    autoprefixer: "npm:^10.4.17"
+    axios: "npm:^1.11.0"
+    eslint: "npm:^8"
+    eslint-config-next: "npm:14.2.16"
+    framer-motion: "npm:^11.18.2"
+    next: "npm:14.2.16"
+    next-auth: "npm:^4.24.11"
+    postcss: "npm:^8.4.35"
+    react: "npm:^18"
+    react-dom: "npm:^18"
+    react-icons: "npm:^5.0.1"
+    reactflow: "npm:^11.11.4"
+    tailwindcss: "npm:^3.4.1"
+    typescript: "npm:^5"
+    zustand: "npm:^5.0.7"
+  languageName: unknown
+  linkType: soft
 
 "abbrev@npm:^5.0.0":
   version: 5.0.0
@@ -3193,47 +3238,6 @@ __metadata:
   checksum: 10c0/9e7d240ddf0bbe062bc9b71ffffd889b9923ee5d9c638ed84f2fe31aaa42e25e624eaf0b28ccca1d08f5ae170b8d083a6dabe5983f5dabea6bbbe6d4a9f8d27a
   languageName: node
   linkType: hard
-
-"frontend@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "frontend@workspace:."
-  dependencies:
-    "@auth/core": "npm:^0.40.0"
-    "@chakra-ui/color-mode": "npm:^2.2.0"
-    "@chakra-ui/hooks": "npm:^2.4.5"
-    "@chakra-ui/icons": "npm:^2.2.4"
-    "@chakra-ui/react": "npm:^2.10.9"
-    "@chakra-ui/styled-system": "npm:^2.12.4"
-    "@chakra-ui/system": "npm:^2.6.2"
-    "@chakra-ui/theme": "npm:^3.4.9"
-    "@chakra-ui/theme-tools": "npm:^2.2.9"
-    "@chakra-ui/utils": "npm:^2.2.5"
-    "@emotion/react": "npm:^11.14.0"
-    "@emotion/styled": "npm:^11.14.0"
-    "@szhsin/react-menu": "npm:^4.4.1"
-    "@tanstack/react-query": "npm:^5.83.0"
-    "@types/axios": "npm:^0.9.36"
-    "@types/node": "npm:^20"
-    "@types/react": "npm:^18"
-    "@types/react-dom": "npm:^18"
-    "@xyflow/react": "npm:^12.6.4"
-    autoprefixer: "npm:^10.4.17"
-    axios: "npm:^1.11.0"
-    eslint: "npm:^8"
-    eslint-config-next: "npm:14.2.16"
-    framer-motion: "npm:^11.18.2"
-    next: "npm:14.2.16"
-    next-auth: "npm:^4.24.11"
-    postcss: "npm:^8.4.35"
-    react: "npm:^18"
-    react-dom: "npm:^18"
-    react-icons: "npm:^5.0.1"
-    reactflow: "npm:^11.11.4"
-    tailwindcss: "npm:^3.4.1"
-    typescript: "npm:^5"
-    zustand: "npm:^5.0.7"
-  languageName: unknown
-  linkType: soft
 
 "fs.realpath@npm:^1.0.0":
   version: 1.0.0

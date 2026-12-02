@@ -10,7 +10,6 @@ const OnboardingPopup = () => {
   const { user } = useAuth();
   const { data: profile, isSuccess } = useProfile(user?.id);
   const [dismissed, setDismissed] = useState(false);
-
   const isOpen = !user && isSuccess && profile === null && !dismissed;
 
   return (

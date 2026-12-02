@@ -1,4 +1,4 @@
-import { Button, Text, VStack } from "@chakra-ui/react";
+import { Button, Stack } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 
 type ProfileActionsProps = {
@@ -11,32 +11,36 @@ export default function ProfileActions({
   onDelete,
 }: ProfileActionsProps) {
   return (
-    <VStack spacing={3} align="stretch">
+    <Stack
+      direction={{ base: "column", sm: "row" }}
+      spacing={3}
+      w={{ base: "full", md: "auto" }}
+    >
       <Button
-        colorScheme="blue"
-        variant="outline"
+        leftIcon={<EditIcon />}
         size="md"
-        borderRadius={10}
+        bg="gray.900"
+        color="white"
+        borderRadius="full"
+        px={5}
+        _hover={{ bg: "gray.700" }}
         onClick={onEdit}
       >
-        <Text align={"center"} px={3}>
-          <EditIcon /> Edit Profile
-        </Text>
+        Edit Profile
       </Button>
       <Button
-        bg={"red.300"}
-        _hover={{
-          bg: "red.500",
-        }}
-        variant="solid"
+        leftIcon={<DeleteIcon />}
         size="md"
-        borderRadius={10}
+        variant="outline"
+        color="red.500"
+        borderColor="red.200"
+        borderRadius="full"
+        px={5}
+        _hover={{ bg: "red.50", borderColor: "red.300" }}
         onClick={onDelete}
       >
-        <Text align={"center"} px={3}>
-          <DeleteIcon /> Delete Account
-        </Text>
+        Delete Account
       </Button>
-    </VStack>
+    </Stack>
   );
 }

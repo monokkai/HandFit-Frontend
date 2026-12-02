@@ -1,14 +1,9 @@
 "use client";
 
-import {
-  CardBody,
-  Heading,
-  SimpleGrid,
-  Text,
-  Skeleton,
-} from "@chakra-ui/react";
+import { CardBody, SimpleGrid, Text, Skeleton } from "@chakra-ui/react";
 import { useTrainingSettings } from "../../hooks/useTrainingSettings";
-import ProfileCard from "../ProfileCard";
+import SurfaceCard from "@/shared/components/ui/SurfaceCard";
+import SectionTitle from "@/shared/components/ui/SectionTitle";
 import SettingItem from "./SettingItem";
 
 const TrainingSettings: React.FC = () => {
@@ -19,29 +14,25 @@ const TrainingSettings: React.FC = () => {
   }
 
   return (
-    <ProfileCard>
-      <CardBody>
-        <Heading
-          size="lg"
-          color="black"
-          mb={6}
-          fontWeight="semibold"
-          letterSpacing="-0.5px"
-        >
-          Training Settings
-        </Heading>
+    <SurfaceCard delay={0.15} h="full">
+      <CardBody p={{ base: 5, md: 6 }}>
+        <SectionTitle>Training Settings</SectionTitle>
 
         {loading ? (
-          <Skeleton height="160px" borderRadius="lg" />
+          <SimpleGrid columns={{ base: 1, sm: 2, lg: 1 }} spacing={3}>
+            {settings.map((item) => (
+              <Skeleton key={item.label} h="72px" borderRadius="xl" />
+            ))}
+          </SimpleGrid>
         ) : (
-          <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6}>
+          <SimpleGrid columns={{ base: 1, sm: 2, lg: 1 }} spacing={3}>
             {settings.map((item) => (
               <SettingItem key={item.label} item={item} />
             ))}
           </SimpleGrid>
         )}
       </CardBody>
-    </ProfileCard>
+    </SurfaceCard>
   );
 };
 

@@ -1,4 +1,13 @@
-import { Avatar, Badge, Box, HStack, Heading, Text } from "@chakra-ui/react";
+import {
+  Avatar,
+  Box,
+  Flex,
+  HStack,
+  Heading,
+  Icon,
+  Text,
+} from "@chakra-ui/react";
+import { FaBullseye, FaRegCalendarAlt } from "react-icons/fa";
 import User from "@/shared/types/user";
 import { getDicebearAvatarUrl } from "@/shared/lib/avatar";
 import { formatTrainingGoal } from "../../lib/formatTrainingGoal";
@@ -18,42 +27,58 @@ export default function ProfileSummary({
   trainingGoal,
 }: ProfileSummaryProps) {
   return (
-    <HStack spacing={{ base: 4, md: 6 }} align="center">
+    <Flex
+      direction={{ base: "column", md: "row" }}
+      align={{ base: "center", md: "flex-end" }}
+      gap={{ base: 3, md: 5 }}
+      textAlign={{ base: "center", md: "left" }}
+    >
       <Avatar
         size="2xl"
         name={user.username}
-        bgGradient="linear(to-r, teal.400, blue.500)"
-        color="white"
-        boxShadow="md"
+        bg="brand.300"
+        color="black"
         border="4px solid white"
+        boxShadow="0 4px 12px rgba(16, 24, 40, 0.12)"
+        mt={{ base: "-64px", md: "-56px" }}
         src={user.avatarUrl || getDicebearAvatarUrl(user.username)}
       />
-      <Box>
+      <Box pb={{ md: 1 }}>
         <Heading
-          size="lg"
+          as="h1"
+          fontSize={{ base: "2xl", md: "3xl" }}
+          fontWeight="bold"
+          color="gray.900"
+          letterSpacing="-0.02em"
           mb={2}
-          color="black"
-          fontWeight="semibold"
-          letterSpacing="-0.5px"
         >
           {user.username}
         </Heading>
-        <Text color="gray.500" fontSize="sm" mb={2}>
-          Joined on {formatJoinDate(user.createdAt)}
-        </Text>
-        <Badge
-          px={3}
-          py={1}
-          fontSize="0.85em"
-          borderRadius="full"
-          color={"blue.600"}
-          colorScheme="blue"
-          variant="subtle"
-          boxShadow="sm"
+        <HStack
+          spacing={4}
+          flexWrap="wrap"
+          justify={{ base: "center", md: "flex-start" }}
+          color="gray.500"
+          fontSize="sm"
         >
-          Goal: {formatTrainingGoal(trainingGoal)}
-        </Badge>
+          <HStack spacing={1.5}>
+            <Icon as={FaRegCalendarAlt} boxSize={3.5} />
+            <Text>Joined on {formatJoinDate(user.createdAt)}</Text>
+          </HStack>
+          <HStack
+            spacing={1.5}
+            bg="brand.50"
+            color="brand.700"
+            px={2.5}
+            py={1}
+            borderRadius="full"
+            fontWeight="medium"
+          >
+            <Icon as={FaBullseye} boxSize={3} />
+            <Text>Goal: {formatTrainingGoal(trainingGoal)}</Text>
+          </HStack>
+        </HStack>
       </Box>
-    </HStack>
+    </Flex>
   );
 }

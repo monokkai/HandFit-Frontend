@@ -1,15 +1,17 @@
 "use client";
 
 import {
-  Spinner,
-  Text,
+  Box,
   CardBody,
-  Stack,
+  Flex,
+  Skeleton,
+  SkeletonCircle,
+  Text,
   useDisclosure,
 } from "@chakra-ui/react";
 import { useAuth } from "@/features/auth/context/AuthProvider";
 import useUserProfile from "../../hooks/useUserProfile";
-import ProfileCard from "../ProfileCard";
+import SurfaceCard from "@/shared/components/ui/SurfaceCard";
 import EditProfileModal from "../edit-profile/EditProfileModal";
 import DeleteAccountModal from "../delete-account/DeleteAccountModal";
 import ProfileSummary from "./ProfileSummary";
@@ -26,18 +28,36 @@ const ProfileHeader: React.FC = () => {
   const deleteModal = useDisclosure();
 
   if (isAuthLoading || isProfileLoading)
-    return <Spinner size="xl" color="blue.400" />;
+    return (
+      <SurfaceCard overflow="hidden">
+        <Skeleton h={{ base: "96px", md: "128px" }} />
+        <CardBody px={{ base: 5, md: 8 }} pb={6}>
+          <Flex align="flex-end" gap={5}>
+            <SkeletonCircle size="28" mt="-56px" />
+            <Box flex={1}>
+              <Skeleton h="28px" w="200px" mb={3} />
+              <Skeleton h="16px" w="260px" />
+            </Box>
+          </Flex>
+        </CardBody>
+      </SurfaceCard>
+    );
   if (!user) return <Text color="red.500">User not authenticated</Text>;
   if (error) return <Text color="red.500">{error}</Text>;
 
   return (
     <>
-      <ProfileCard>
-        <CardBody>
-          <Stack
+      <SurfaceCard overflow="hidden">
+        <Box
+          h={{ base: "96px", md: "128px" }}
+          bg="gray.900"
+          bgImage="radial-gradient(circle at 85% 20%, rgba(170, 255, 3, 0.35), transparent 45%), radial-gradient(circle at 10% 120%, rgba(170, 255, 3, 0.18), transparent 40%)"
+        />
+        <CardBody px={{ base: 5, md: 8 }} pt={0} pb={6}>
+          <Flex
             direction={{ base: "column", md: "row" }}
-            spacing={{ base: 6, md: 10 }}
-            align="center"
+            gap={{ base: 5, md: 8 }}
+            align={{ base: "center", md: "flex-end" }}
             justify="space-between"
           >
             <ProfileSummary
@@ -48,9 +68,9 @@ const ProfileHeader: React.FC = () => {
               onEdit={editModal.onOpen}
               onDelete={deleteModal.onOpen}
             />
-          </Stack>
+          </Flex>
         </CardBody>
-      </ProfileCard>
+      </SurfaceCard>
 
       <EditProfileModal
         isOpen={editModal.isOpen}

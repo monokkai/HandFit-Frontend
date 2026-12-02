@@ -1,8 +1,8 @@
 "use client";
 
 import { SimpleGrid, Text } from "@chakra-ui/react";
+import StatTile from "@/shared/components/ui/StatTile";
 import { useProfileStats } from "../../hooks/useProfileStats";
-import StatCard from "./StatCard";
 
 const StatsGrid: React.FC = () => {
   const { stats, loading, error } = useProfileStats();
@@ -12,11 +12,14 @@ const StatsGrid: React.FC = () => {
   }
 
   return (
-    <SimpleGrid columns={{ base: 1, sm: 2, md: 4 }} spacing={6}>
+    <SimpleGrid columns={{ base: 2, md: 4 }} spacing={{ base: 3, md: 5 }}>
       {stats.map((stat, index) => (
-        <StatCard
+        <StatTile
           key={stat.label}
-          stat={stat}
+          label={stat.label}
+          value={stat.value}
+          icon={stat.icon}
+          color={stat.color}
           index={index}
           isLoading={loading}
         />

@@ -1,4 +1,12 @@
-import { Box, HStack, Progress, Skeleton, Text } from "@chakra-ui/react";
+import {
+  Box,
+  CircularProgress,
+  CircularProgressLabel,
+  Flex,
+  Skeleton,
+  SkeletonCircle,
+  Text,
+} from "@chakra-ui/react";
 import { ProgressItemData } from "../../lib/buildProgressItems";
 
 type ProgressItemProps = {
@@ -8,29 +16,47 @@ type ProgressItemProps = {
 
 export default function ProgressItem({ item, isLoading }: ProgressItemProps) {
   return (
-    <Box>
-      <HStack justify="space-between" mb={2}>
-        <Text fontWeight="medium">{item.label}</Text>
+    <Flex
+      align="center"
+      gap={4}
+      p={4}
+      borderRadius="xl"
+      bg="gray.50"
+      border="1px solid"
+      borderColor="gray.100"
+    >
+      {isLoading ? (
+        <SkeletonCircle size="14" />
+      ) : (
+        <CircularProgress
+          value={item.progress}
+          color={`${item.color}.400`}
+          trackColor={`${item.color}.100`}
+          size="56px"
+          thickness="10px"
+          capIsRound
+        >
+          <CircularProgressLabel
+            fontSize="xs"
+            fontWeight="bold"
+            color="gray.700"
+          >
+            {Math.round(item.progress)}%
+          </CircularProgressLabel>
+        </CircularProgress>
+      )}
+      <Box flex={1} minW={0}>
+        <Text fontSize="sm" color="gray.500" fontWeight="medium" mb={1}>
+          {item.label}
+        </Text>
         {isLoading ? (
-          <Skeleton height="20px" width="100px" borderRadius="md" />
+          <Skeleton h="20px" w="110px" borderRadius="md" />
         ) : (
-          <Text color={`${item.color}.500`} fontWeight="semibold">
+          <Text fontSize="lg" fontWeight="semibold" color="gray.900">
             {item.value}
           </Text>
         )}
-      </HStack>
-      {isLoading ? (
-        <Skeleton height="12px" borderRadius="full" />
-      ) : (
-        <Progress
-          value={item.progress}
-          colorScheme={item.color}
-          height="10px"
-          borderRadius="full"
-          bg={`${item.color}.100`}
-          transition="all 0.4s ease"
-        />
-      )}
-    </Box>
+      </Box>
+    </Flex>
   );
 }

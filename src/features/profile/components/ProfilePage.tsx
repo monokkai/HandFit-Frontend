@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Container, VStack } from "@chakra-ui/react";
+import { Box, Container, Grid, GridItem, VStack } from "@chakra-ui/react";
 import DashboardLayout from "@/layouts/DashboardLayout";
 import LoadingSpinner from "@/shared/components/ui/LoadingSpinner";
 import { useRequireAuth } from "@/features/auth/hooks/useRequireAuth";
@@ -9,12 +9,14 @@ import StatsGrid from "./stats/StatsGrid";
 import ProgressSection from "./progress/ProgressSection";
 import TrainingSettings from "./settings/TrainingSettings";
 
+const pageBg = "gray.50";
+
 const ProfilePage: React.FC = () => {
   const { user, isLoading } = useRequireAuth();
 
   if (isLoading) {
     return (
-      <DashboardLayout bg="white" mainProps={{ bg: "white" }}>
+      <DashboardLayout bg={pageBg} mainProps={{ bg: pageBg }}>
         <LoadingSpinner />
       </DashboardLayout>
     );
@@ -25,14 +27,23 @@ const ProfilePage: React.FC = () => {
   }
 
   return (
-    <DashboardLayout bg="white" mainProps={{ bg: "white" }}>
-      <Box minH="100vh" bg="white" pt={20}>
-        <Container maxW="container.xl">
-          <VStack spacing={8} align="stretch">
+    <DashboardLayout bg={pageBg} mainProps={{ bg: pageBg }}>
+      <Box minH="100vh" bg={pageBg} pt={{ base: 20, md: 24 }} pb={16}>
+        <Container maxW="6xl" px={{ base: 4, md: 6 }}>
+          <VStack spacing={{ base: 4, md: 6 }} align="stretch">
             <ProfileHeader />
             <StatsGrid />
-            <ProgressSection />
-            <TrainingSettings />
+            <Grid
+              templateColumns={{ base: "1fr", lg: "3fr 2fr" }}
+              gap={{ base: 4, md: 6 }}
+            >
+              <GridItem>
+                <ProgressSection />
+              </GridItem>
+              <GridItem>
+                <TrainingSettings />
+              </GridItem>
+            </Grid>
           </VStack>
         </Container>
       </Box>

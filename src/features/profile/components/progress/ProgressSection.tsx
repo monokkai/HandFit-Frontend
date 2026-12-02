@@ -1,10 +1,11 @@
 "use client";
 
-import { CardBody, Heading, VStack, Text } from "@chakra-ui/react";
+import { CardBody, VStack, Text } from "@chakra-ui/react";
 import { useAuth } from "@/features/auth/context/AuthProvider";
 import useUserProfile from "../../hooks/useUserProfile";
 import { buildProgressItems } from "../../lib/buildProgressItems";
-import ProfileCard from "../ProfileCard";
+import SurfaceCard from "@/shared/components/ui/SurfaceCard";
+import SectionTitle from "@/shared/components/ui/SectionTitle";
 import ProgressItem from "./ProgressItem";
 
 const ProgressSection: React.FC = () => {
@@ -18,18 +19,16 @@ const ProgressSection: React.FC = () => {
   }
 
   return (
-    <ProfileCard>
-      <CardBody>
-        <Heading size="lg" mb={6} fontWeight="semibold" letterSpacing="-0.5px">
-          Current Progress
-        </Heading>
-        <VStack spacing={6} align="stretch">
+    <SurfaceCard delay={0.1} h="full">
+      <CardBody p={{ base: 5, md: 6 }}>
+        <SectionTitle>Current Progress</SectionTitle>
+        <VStack spacing={3} align="stretch">
           {buildProgressItems(profile).map((item) => (
             <ProgressItem key={item.label} item={item} isLoading={loading} />
           ))}
         </VStack>
       </CardBody>
-    </ProfileCard>
+    </SurfaceCard>
   );
 };
 

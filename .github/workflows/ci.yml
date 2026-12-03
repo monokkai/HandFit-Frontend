@@ -1,34 +1,154 @@
-name: Build & Push Docker image to DockerHub Frontend
+name: Frontend CI - versions & health
 
 on:
   push:
     branches:
       - main
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * 1"
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
-  IMAGE_NAME: monokkay/frontend-fitness-site
+  YARN_VERSION: 4.14.1
+  YARN_NODE_LINKER: node-modules
+  YARN_ENABLE_IMMUTABLE_INSTALLS: "true"
+  NEXT_TELEMETRY_DISABLED: "1"
 
 jobs:
-  docker:
+  versions:
+    name: 📦 Versions & dependencies
     runs-on: ubuntu-latest
 
     steps:
       - name: 🔄 Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      - name: 🐳 Log in to DockerHub
-        uses: docker/login-action@v2
+      - name: 🟢 Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          node-version: 20
 
-      - name: 🏗️ Build and tag image
+      - name: 🧶 Set up Yarn
         run: |
-          GIT_SHORT_SHA=$(git rev-parse --short HEAD)
-          echo "GIT_SHORT_SHA=$GIT_SHORT_SHA" >> $GITHUB_ENV
-          docker build -t $IMAGE_NAME:$GIT_SHORT_SHA -t $IMAGE_NAME:latest .
+          corepack enable
+          corepack prepare yarn@${YARN_VERSION} --activate
 
-      - name: 📤 Push image to DockerHub
+      - name: 📥 Install dependencies
+        run: yarn install
+
+      - name: 🔢 Report tool and framework versions
         run: |
-          docker push $IMAGE_NAME:$GIT_SHORT_SHA
-          docker push $IMAGE_NAME:latest
+          {
+            echo "## 🔢 Versions"
+            echo ""
+            echo "| Package | Version |"
+            echo "| --- | --- |"
+            echo "| node | $(node --version) |"
+            echo "| yarn | $(yarn --version) |"
+            for pkg in next react react-dom typescript @chakra-ui/react @tanstack/react-query framer-motion; do
+              version=$(node -p "require('$pkg/package.json').version")
+              echo "| $pkg | $version |"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 🕵️ Check for outdated dependencies
+        run: |
+          {
+            echo "## 🕵️ Outdated dependencies"
+            echo ""
+            echo '```'
+            npx --yes npm-check-updates@17 --format group || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 🔐 Security audit (high and critical)
+        continue-on-error: true
+        run: |
+          {
+            echo "## 🔐 Security audit"
+            echo ""
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          set -o pipefail
+          status=0
+          yarn npm audit --environment production --severity high --recursive 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
+  health:
+    name: 🩺 Health (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20]
+
+    steps:
+      - name: 🔄 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🟢 Set up Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: 🧶 Set up Yarn
+        run: |
+          corepack enable
+          corepack prepare yarn@${YARN_VERSION} --activate
+
+      - name: 📥 Install dependencies
+        run: yarn install
+
+      - name: 🧠 Type check
+        run: yarn tsc --noEmit -p .
+
+      - name: 🏗️ Production build
+        run: yarn build
+
+      - name: 🚀 Start the app
+        run: |
+          yarn start -p 3000 > next-start.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -s -o /dev/null http://localhost:3000/; then
+              echo "App is up"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "App did not start in time"
+          cat next-start.log
+          exit 1
+
+      - name: 🩺 Smoke test routes
+        run: |
+          check() {
+            code=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:3000$1")
+            if [ "$code" = "$2" ]; then
+              echo "✅ $1 -> $code"
+            else
+              echo "❌ $1 -> $code (expected $2)"
+              failed=1
+            fi
+          }
+          failed=0
+          check / 200
+          check /about-us 200
+          check /pricing 200
+          check /auth 200
+          check /signup 200
+          check /profile 200
+          check /trainings 200
+          check /trainings/1 200
+          check /this-page-does-not-exist 404
+          exit $failed
+
+      - name: 📄 Show server log on failure
+        if: failure()
+        run: cat next-start.log || true

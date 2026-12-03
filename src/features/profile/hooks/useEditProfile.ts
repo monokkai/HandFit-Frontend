@@ -6,12 +6,14 @@ import {
   UpdateAccountPayload,
   uploadAccountAvatar,
 } from "../api/accountApi";
+import { getErrorMessage } from "../api/profileService";
 
 type UseEditProfileOptions = {
   user: AccountUser;
   onUpdate: (updatedUser: Partial<AccountUser>) => void;
   onClose: () => void;
 };
+
 
 export function useEditProfile({
   user,
@@ -67,7 +69,10 @@ export function useEditProfile({
         username: formData.username,
         email: formData.email,
         ...(newAvatarUrl && { avatarUrl: newAvatarUrl }),
-        ...(formData.password && { password: formData.password }),
+        ...(formData.password && {
+          password: formData.password,
+          confirmPassword: formData.confirmPassword,
+        }),
       };
 
       const data = await updateAccount(updateData);
@@ -81,10 +86,10 @@ export function useEditProfile({
         duration: 3000,
         isClosable: true,
       });
-    } catch (error: any) {
+    } catch (error: unknown) {
       toast({
         title: "Error updating profile",
-        description: error.response?.data?.message || "Please try again",
+        description: getErrorMessage(error) || "Please try again",
         status: "error",
         duration: 3000,
         isClosable: true,
